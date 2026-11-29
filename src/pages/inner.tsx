@@ -18,6 +18,8 @@ interface InnerPageSpec {
 	subtitle: string;
 	preset: StudioPreset;
 	showcaseImg: string;
+	showcaseWidth: number;
+	showcaseHeight: number;
 	showcaseAlt: string;
 	showcaseCaption: string;
 	h2Main: string;
@@ -53,7 +55,9 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			defaultSound: "shutter",
 			defaultColor: "#FFE548",
 		},
-		showcaseImg: "/img/showcase-matchcut.png",
+		showcaseImg: "/img/showcase-matchcut.jpg",
+		showcaseWidth: 1200,
+		showcaseHeight: 675,
 		showcaseAlt: "Widescreen 16:9 documentary match cut edit frame on aged archival paper",
 		showcaseCaption:
 			"16:9 archival match cut edit frame rendered locally at 6 cuts/s with synchronized camera shutter audio.",
@@ -133,7 +137,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		breadcrumbName: "Match Cut Transition",
 		title: `Match Cut Transition — Fast Bridge Maker | ${BRAND_NAME}`,
 		description:
-			"Make a punchy 1.5s text match cut transition for CapCut, TikTok, Reels, and Premiere. Free browser tool with 16 cuts/s pacing, flash pop SFX, and zero watermark.",
+			"Make a tight 1.5s text match cut transition for CapCut, TikTok, Reels, and Premiere. Free browser tool with 16 cuts/s pacing, flash SFX, and no watermark.",
 		h1Main: "Fast",
 		h1Highlight: "Match Cut Transition",
 		subtitle:
@@ -148,7 +152,9 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			defaultSound: "flash",
 			defaultColor: "#FFE548",
 		},
-		showcaseImg: "/img/example-finance.png",
+		showcaseImg: "/img/example-finance.jpg",
+		showcaseWidth: 640,
+		showcaseHeight: 400,
 		showcaseAlt: "Rapid newsprint match cut transition frame for vertical TikTok and CapCut edits",
 		showcaseCaption:
 			"1.5-second vertical match cut transition pre-tuned at 16 cuts/s with crisp flash pop audio for scene changes.",
@@ -226,7 +232,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		path: "/newspaper-highlight-effect",
 		navKey: "newspaper",
 		breadcrumbName: "Newspaper Highlight Effect",
-		title: `Newspaper Highlight Effect — Free Online Maker | ${BRAND_NAME}`,
+		title: `Newspaper Highlight Effect — Free Maker | ${BRAND_NAME}`,
 		description:
 			"Create a realistic newspaper highlight effect video online in seconds. Customize paper texture, yellow marker or red circle callouts, and export 4K MP4 free.",
 		h1Main: "Editorial",
@@ -243,7 +249,9 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			defaultSound: "paper",
 			defaultColor: "#FFE548",
 		},
-		showcaseImg: "/img/example-crime.png",
+		showcaseImg: "/img/example-crime.jpg",
+		showcaseWidth: 640,
+		showcaseHeight: 400,
 		showcaseAlt: "Newspaper highlight effect on aged paper with editorial marker callout",
 		showcaseCaption:
 			"Authentic broadsheet newspaper highlight effect with multi-column rules, datelines, and tactile paper grain.",
@@ -408,8 +416,9 @@ export function InnerToolPage({
 					<figure class="showcase-figure">
 						<img
 							src={spec.showcaseImg}
-							width="1200"
-							height="675"
+							width={String(spec.showcaseWidth)}
+							height={String(spec.showcaseHeight)}
+							style={`aspect-ratio:${spec.showcaseWidth} / ${spec.showcaseHeight}`}
 							loading="lazy"
 							alt={spec.showcaseAlt}
 						/>
@@ -668,8 +677,16 @@ export function LegalPage({
 							user&apos;s prior visits to this or other websites.
 						</p>
 						<p>
-							You may opt out of personalized advertising at any time by
-							visiting{" "}
+							You may review how Google uses data from partner sites at{" "}
+							<a
+								href="https://policies.google.com/technologies/ads"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-link"
+							>
+								Google Advertising Privacy &amp; Terms
+							</a>{" "}
+							and opt out of personalized advertising at{" "}
 							<a
 								href="https://www.google.com/settings/ads"
 								target="_blank"
@@ -689,18 +706,26 @@ export function LegalPage({
 							</a>
 							.
 						</p>
-						<h2>4. GDPR &amp; CCPA Rights</h2>
+						<h2>4. Children&apos;s Privacy (COPPA) &amp; Data Retention</h2>
+						<p>
+							{BRAND_NAME} is a general-audience creative utility not directed
+							to children under 13, and we do not knowingly collect personal
+							information from children. Standard edge server logs processed by
+							Cloudflare for DDoS protection and reliability are retained only
+							for short operational security windows.
+						</p>
+						<h2>5. GDPR &amp; CCPA Rights</h2>
 						<p>
 							If you reside in the European Economic Area (EEA), the UK, or
 							California, you have the right to request access to, correction
-							of, or deletion of any personal information held about you.
-							Because {BRAND_NAME} does not require user accounts or store
-							uploaded files, we hold no personal profile data. For any privacy
-							questions, contact{" "}
+							of, or deletion of personal information. Because {BRAND_NAME} acts
+							as an independent browser-side tool controller requiring zero
+							accounts and zero file uploads, we hold no personal profile data.
+							Contact{" "}
 							<a href="mailto:support@textmatchlab.com" class="inline-link">
 								support@textmatchlab.com
-							</a>
-							.
+							</a>{" "}
+							for any privacy inquiry.
 						</p>
 					</>
 				)}
@@ -735,7 +760,15 @@ export function LegalPage({
 							Video export capabilities depend on your browser&apos;s support
 							for HTML5 Canvas, Web Audio, WebCodecs, or MediaRecorder APIs.
 						</p>
-						<h2>4. Contact</h2>
+						<h2>4. Limitation of Liability &amp; Updates</h2>
+						<p>
+							To the maximum extent permitted by applicable law, {BRAND_NAME}{" "}
+							shall not be liable for any indirect, incidental, or consequential
+							damages arising from use of the service. We may update these terms
+							periodically; continued use constitutes acceptance of the revised
+							terms.
+						</p>
+						<h2>5. Contact</h2>
 						<p>
 							Questions about these terms may be sent to{" "}
 							<a href="mailto:support@textmatchlab.com" class="inline-link">

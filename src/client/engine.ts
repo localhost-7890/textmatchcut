@@ -363,6 +363,7 @@ function resolveMarkerColors(
 	palette: PaperPalette,
 	highlightColor: string,
 	markerStyle: MarkerStyle,
+	backgroundMode: BackgroundMode,
 ): { boxColor: string; textColor: string; useMultiply: boolean } {
 	const hc = highlightColor.toLowerCase();
 	if (markerStyle === "redacted") {
@@ -380,7 +381,11 @@ function resolveMarkerColors(
 	return {
 		boxColor: highlightColor,
 		textColor: "#141311",
-		useMultiply: !palette.isDark && markerStyle === "highlighter",
+		// Disable multiply on Green Screen so yellow highlighter stays pure bright yellow, not dark green!
+		useMultiply:
+			backgroundMode !== "greenscreen" &&
+			!palette.isDark &&
+			markerStyle === "highlighter",
 	};
 }
 
@@ -458,71 +463,81 @@ function getBlurredBgCanvas(
 
 	const minDim = Math.min(width, height);
 	const bodyFontSpec = `400 ${Math.round(fontSize * 0.86)}px ${layout.font}`;
-	const visibleHalfRows = Math.ceil((height * 0.62) / lineHeight);
-	const maxRows = Math.min(9, Math.max(4, visibleHalfRows));
 
-	// Place masthead strictly ABOVE the top body row so dateline NEVER collides with text
-	const topRowY = -maxRows * lineHeight;
-	const mastRuleY = topRowY - lineHeight * 0.88;
-	const showMasthead = mastRuleY > -height * 0.46;
+	// Reserve clean top header band so masthead & dateline ALWAYS render cleanly above row 1
+	const mastRuleY = -height * 0.395;
+	const maxAboveRows = Math.min(
+		8,
+		Math.max(1, Math.floor((Math.abs(mastRuleY) - lineHeight * 1.08) / lineHeight)),
+	);
+	const maxBelowRows = Math.min(
+		9,
+		Math.max(2, Math.ceil((height * 0.54) / lineHeight)),
+	);
 
 	octx.strokeStyle = palette.rule;
 	octx.lineWidth = Math.max(1, minDim * 0.002);
 	octx.textBaseline = "middle";
 
-	if (showMasthead) {
-		octx.beginPath();
-		octx.moveTo(-width * 0.44, mastRuleY);
-		octx.lineTo(width * 0.44, mastRuleY);
-		octx.stroke();
+	octx.beginPath();
+	octx.moveTo(-width * 0.44, mastRuleY);
+	octx.lineTo(width * 0.44, mastRuleY);
+	octx.stroke();
 
-		octx.fillStyle = palette.muted;
-		octx.globalAlpha = 0.72;
-		octx.font = `700 ${Math.round(fontSize * 0.46)}px ${layout.font}`;
-		octx.textAlign = "center";
-		octx.fillText(layout.masthead, 0, mastRuleY - fontSize * 0.56);
+	octx.fillStyle = palette.muted;
+	octx.globalAlpha = 0.72;
+	octx.font = `700 ${Math.round(Math.max(11, minDim * 0.03))}px ${layout.font}`;
+	octx.textAlign = "center";
+	octx.fillText(layout.masthead, 0, mastRuleY - Math.max(12, minDim * 0.028));
 
-		octx.font = `400 ${Math.round(fontSize * 0.3)}px monospace`;
-		octx.globalAlpha = 0.58;
-		octx.fillText(layout.dateline, 0, mastRuleY + fontSize * 0.34);
-	}
+	octx.font = `400 ${Math.round(Math.max(9, minDim * 0.019))}px monospace`;
+	octx.globalAlpha = 0.58;
+	octx.fillText(layout.dateline, 0, mastRuleY + Math.max(9, minDim * 0.018));
 
 	if (layout.showColumnRule) {
 		octx.globalAlpha = 0.32;
 		octx.beginPath();
-		octx.moveTo(-width * 0.39, showMasthead ? mastRuleY + fontSize * 0.6 : -height * 0.52);
+		octx.moveTo(-width * 0.39, mastRuleY + Math.max(18, minDim * 0.036));
 		octx.lineTo(-width * 0.39, height * 0.52);
-		octx.moveTo(width * 0.39, showMasthead ? mastRuleY + fontSize * 0.6 : -height * 0.52);
+		octx.moveTo(width * 0.39, mastRuleY + Math.max(18, minDim * 0.036));
 		octx.lineTo(width * 0.39, height * 0.52);
 		octx.stroke();
 	}
 
-	// Dense multi-row editorial print filling the entire vertical frame
+	// Dense multi-row editorial print filling above (strictly below masthead) & below center
 	octx.font = bodyFontSpec;
 	octx.fillStyle = palette.muted;
 	octx.textAlign = "center";
 
-	for (let r = 1; r <= maxRows; r++) {
+	for (let r = 1; r <= Math.max(maxAboveRows, maxBelowRows); r++) {
 		const fade = Math.max(0.18, 0.62 - r * 0.055);
 		octx.globalAlpha = fade;
 		const lineA = layout.aboveLines[(r - 1) % layout.aboveLines.length];
 		const lineB = layout.belowLines[(r - 1) % layout.belowLines.length];
 		const jitterX = (r % 2 === 0 ? 1 : -1) * minDim * 0.032;
 
-		if (layout.twoColumnSplit && r > 1) {
-			octx.textAlign = "right";
-			octx.fillText(lineA, -minDim * 0.03, -r * lineHeight);
-			octx.textAlign = "left";
-			octx.fillText(lineB, minDim * 0.03, -r * lineHeight);
+		if (r <= maxAboveRows) {
+			if (layout.twoColumnSplit && r > 1) {
+				octx.textAlign = "right";
+				octx.fillText(lineA, -minDim * 0.03, -r * lineHeight);
+				octx.textAlign = "left";
+				octx.fillText(lineB, minDim * 0.03, -r * lineHeight);
+			} else {
+				octx.textAlign = "center";
+				octx.fillText(lineA, jitterX, -r * lineHeight);
+			}
+		}
 
-			octx.textAlign = "right";
-			octx.fillText(lineB, -minDim * 0.03, r * lineHeight);
-			octx.textAlign = "left";
-			octx.fillText(lineA, minDim * 0.03, r * lineHeight);
-		} else {
-			octx.textAlign = "center";
-			octx.fillText(lineA, jitterX, -r * lineHeight);
-			octx.fillText(lineB, -jitterX, r * lineHeight);
+		if (r <= maxBelowRows) {
+			if (layout.twoColumnSplit && r > 1) {
+				octx.textAlign = "right";
+				octx.fillText(lineB, -minDim * 0.03, r * lineHeight);
+				octx.textAlign = "left";
+				octx.fillText(lineA, minDim * 0.03, r * lineHeight);
+			} else {
+				octx.textAlign = "center";
+				octx.fillText(lineB, -jitterX, r * lineHeight);
+			}
 		}
 	}
 
@@ -604,15 +619,16 @@ export function renderFrame(
 	const afterW0 = after ? ctx.measureText(after).width : 0;
 	const padX0 = fontSize * (layout.markerPadX + (layout.italic ? 0.12 : 0));
 
-	// Keep the anchor + surrounding user phrase inside 82% of width (respecting zoom & TikTok safe zone!)
-	const maxHalfAllowed = (width * 0.41) / Math.max(1, dynamicZoom);
+	// Keep the anchor + surrounding user phrase inside 82% width even at peak cfg.zoom!
+	const peakZoom = Math.max(1, cfg.zoom, dynamicZoom);
+	const maxHalfAllowed = (width * 0.41) / peakZoom;
 	const neededHalf = Math.max(
 		anchorW0 * 0.5 + padX0 * 1.4,
 		anchorW0 * 0.5 + padX0 + Math.max(beforeW0, afterW0),
 	);
 	if (neededHalf > maxHalfAllowed && neededHalf > 0) {
 		fontSize = Math.max(
-			Math.round(minDim * 0.028),
+			Math.max(8, Math.round(minDim * 0.016)),
 			Math.floor(fontSize * (maxHalfAllowed / neededHalf)),
 		);
 	}
@@ -642,7 +658,7 @@ export function renderFrame(
 
 	// 4. Draw cached blurred editorial background layer (only in paper mode)
 	if (cfg.backgroundMode === "paper") {
-		const cacheKey = `${width}x${height}:${cfg.seed}:${cutIdx}:${beatIdx}:${fontSize}:${cfg.blur.toFixed(1)}:${cfg.paperTheme}`;
+		const cacheKey = `${width}x${height}:${cfg.seed}:${cutIdx}:${beatIdx}:${fontSize}:${cfg.blur.toFixed(1)}:${cfg.paperTheme}:${cfg.language}:${cfg.customBackground.length}:${Math.round(leftFillerAnchor)}:${Math.round(rightFillerAnchor)}`;
 		const bgCanvas = getBlurredBgCanvas(
 			width,
 			height,
@@ -691,6 +707,7 @@ export function renderFrame(
 		effectivePalette,
 		cfg.highlightColor,
 		cfg.markerStyle,
+		cfg.backgroundMode,
 	);
 
 	ctx.save();
@@ -1102,6 +1119,9 @@ export async function exportVideo(
 	if (cfg.sound !== "none" && typeof AudioContext !== "undefined") {
 		try {
 			recAudioCtx = new AudioContext({ sampleRate: 48000 });
+			if (recAudioCtx.state === "suspended") {
+				await recAudioCtx.resume();
+			}
 			const dest = recAudioCtx.createMediaStreamDestination();
 			const pcm = renderSyncedTrack(
 				cfg.sound,

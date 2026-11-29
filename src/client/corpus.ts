@@ -227,7 +227,8 @@ export function getCorpusSentences(
 					}
 				}
 			}
-			return { sentences: slices, resolvedLang };
+			if (slices.length > 0) return { sentences: slices, resolvedLang };
+			return { sentences: CORPORA[resolvedLang] ?? CORPORA.en, resolvedLang };
 		}
 
 		return { sentences: rawParts, resolvedLang };

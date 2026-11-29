@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v2";
+export const ASSET_VER = "20261129v3";
 export const BRAND_NAME = "TextMatchLab";
 
 export interface PageMeta {
@@ -22,10 +22,11 @@ export function PageLayout({
 	children: Child;
 }) {
 	const canonical = `${meta.origin}${meta.path === "/" ? "/" : meta.path}`;
-	const ogImage = `${meta.origin}/og-image.png`;
+	const ogImage = `${meta.origin}/og-image.jpg`;
 	const robotsContent = meta.indexable
 		? "index, follow, max-image-preview:large, max-snippet:-1"
 		: "noindex, nofollow, noarchive";
+	const faqHref = meta.includeAppJs === false ? "/#faq" : "#faq";
 
 	const websiteSchema = {
 		"@context": "https://schema.org",
@@ -58,7 +59,7 @@ export function PageLayout({
 				<meta property="og:description" content={meta.description} />
 				<meta property="og:url" content={canonical} />
 				<meta property="og:image" content={ogImage} />
-				<meta property="og:image:type" content="image/png" />
+				<meta property="og:image:type" content="image/jpeg" />
 				<meta property="og:image:width" content="1200" />
 				<meta property="og:image:height" content="630" />
 				<meta
@@ -114,7 +115,7 @@ export function PageLayout({
 							>
 								Newspaper Highlight
 							</a>
-							<a href="#faq" class="nav-pill">
+							<a href={faqHref} class="nav-pill">
 								FAQ
 							</a>
 						</nav>

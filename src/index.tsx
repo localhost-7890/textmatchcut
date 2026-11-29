@@ -38,6 +38,14 @@ app.use("*", async (c, next) => {
 		return c.redirect(url.toString(), 301);
 	}
 
+	// Single-hop 301 for legacy generator route (with or without trailing slash)
+	if (
+		url.pathname === "/text-match-cut-generator" ||
+		url.pathname === "/text-match-cut-generator/"
+	) {
+		return c.redirect("/", 301);
+	}
+
 	// 301 strip trailing slash on non-root paths
 	if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
 		url.pathname = url.pathname.replace(/\/+$/, "");
@@ -111,7 +119,10 @@ app.get("/robots.txt", (c) => {
 });
 
 app.get("/sitemap.xml", (c) => {
-	const { origin } = getRequestContext(c.req.url);
+	const { origin, indexable } = getRequestContext(c.req.url);
+	if (!indexable) {
+		return c.text("Sitemap disabled on staging host", 404);
+	}
 	const lastmod = "2026-11-29";
 	const urls = [
 		{ loc: "/", prio: "1.0" },

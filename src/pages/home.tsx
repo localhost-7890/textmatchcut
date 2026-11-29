@@ -52,7 +52,7 @@ export function HomePage({
 			applicationCategory: "MultimediaApplication",
 			operatingSystem: "Any (Web Browser)",
 			browserRequirements: "Requires modern browser with HTML5 Canvas",
-			screenshot: `${origin}/img/showcase-matchcut.png`,
+			screenshot: `${origin}/img/showcase-matchcut.jpg`,
 			featureList: [
 				"Browser-side 4K 60fps MP4 H.264 export",
 				"Multi-beat hook sequence generator",
@@ -87,7 +87,7 @@ export function HomePage({
 			meta={{
 				title: `Text Match Cut — Free Online Generator | ${BRAND_NAME}`,
 				description:
-					"Create a free text match cut video online in your browser. Highlight a word, tap BPM speed, choose paper or green screen, and export 4K 60fps MP4 with no watermark.",
+					"Make a free text match cut video in your browser. Highlight a word, tap BPM speed, pick paper or green screen, and export 4K 60fps MP4 with no watermark.",
 				path: "/",
 				origin,
 				indexable,
@@ -140,7 +140,7 @@ export function HomePage({
 						<article class="editorial-card">
 							<img
 								class="example-img"
-								src="/img/example-finance.png"
+								src="/img/example-finance.jpg"
 								width="640"
 								height="400"
 								loading="lazy"
@@ -167,7 +167,7 @@ export function HomePage({
 						<article class="editorial-card">
 							<img
 								class="example-img"
-								src="/img/example-ai.png"
+								src="/img/example-ai.jpg"
 								width="640"
 								height="400"
 								loading="lazy"
@@ -194,7 +194,7 @@ export function HomePage({
 						<article class="editorial-card">
 							<img
 								class="example-img"
-								src="/img/example-crime.png"
+								src="/img/example-crime.jpg"
 								width="640"
 								height="400"
 								loading="lazy"
@@ -232,7 +232,7 @@ export function HomePage({
 					</p>
 					<figure class="showcase-figure">
 						<img
-							src="/img/showcase-matchcut.png"
+							src="/img/showcase-matchcut.jpg"
 							width="1200"
 							height="675"
 							loading="lazy"
