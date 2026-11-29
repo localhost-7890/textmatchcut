@@ -98,7 +98,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		faq: [
 			{
 				q: "What frame rate works best for a YouTube match cut edit?",
-				a: "Use 30 fps for standard desktop explainers and documentaries, or switch to 60 fps inside Pro & Editor Settings for ultra-fluid motion edits. Deterministic frame-by-frame WebCodecs rendering keeps every cut locked strictly to frame boundaries.",
+				a: "Use 30 fps for standard desktop explainers and documentaries, or switch to 60 fps inside Pro & Editor Settings for ultra-fluid motion edits. Every cut locks cleanly to frame boundaries with zero stutter.",
 			},
 			{
 				q: "How many cuts per second keep background print readable?",
@@ -110,7 +110,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			},
 			{
 				q: "Does the exported MP4 include synchronized sound effects?",
-				a: "Yes. Camera shutter, film advance, typewriter, and paper shuffle effects are synthesized locally and muxed into the MP4 AAC track aligned to each exact cut transition frame.",
+				a: "Yes. Camera shutter, film advance, typewriter, and paper shuffle effects are built into the exported MP4 audio track and timed to every single cut transition.",
 			},
 		],
 		related: [
@@ -273,7 +273,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			},
 			{
 				title: "Match surrounding print to your language",
-				body: "Our procedural press engine generates localized mastheads, volume numbers, and multi-column lines across 10 languages automatically—including Chinese, Japanese, Korean, Spanish, French, and German.",
+				body: "The studio automatically generates localized mastheads, volume numbers, and multi-column newspaper lines across 10 languages—including Chinese, Japanese, Korean, Spanish, French, and German.",
 			},
 		],
 		h2Settings: "Newspaper Highlight Effect Presets by Content Niche",
@@ -304,7 +304,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			},
 			{
 				q: "Are exported newspaper animations free of watermarks and copyright issues?",
-				a: "100% free and watermark-free. Every paper texture, layout, and sound effect is generated procedurally in your browser with zero copyrighted scans.",
+				a: "Yes—100% free and watermark-free. Every paper texture, layout, and sound effect is original with zero copyrighted newspaper scans or stock audio.",
 			},
 		],
 		related: [
@@ -585,14 +585,16 @@ export function LegalPage({
 							sharp newspaper highlight and typographic match cut sequences
 							without complex desktop templates or recurring render fees.
 						</p>
-						<h2>100% Client-Side Engineering</h2>
+						<h2>Instant Studio Quality, Zero Friction</h2>
 						<p>
-							Every frame, paper grain texture, marker stroke, and procedural
-							cut sound effect is computed directly inside your web browser via
-							HTML5 Canvas 2D, Web Audio API, and hardware-accelerated
-							WebCodecs. Because nothing renders on remote servers, your
-							unreleased scripts stay private and exports finish in seconds with
-							no render queue.
+							Every frame, paper grain texture, marker stroke, and synced cut
+							sound effect is created on demand in seconds—with no software
+							installs, no render queue, and no watermark blocking your export.
+							For details on how your text stays private, see our{" "}
+							<a href="/privacy" class="inline-link">
+								Privacy Policy
+							</a>
+							.
 						</p>
 						<h2>Designed Around Real Editing Workflows</h2>
 						<p>

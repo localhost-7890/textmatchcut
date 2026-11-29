@@ -11,8 +11,8 @@ const FAQ_ITEMS = [
 		a: "Yes. You can preview, customize, and export every video in 1080p HD or 4K Ultra at 30 or 60 fps with zero watermark, no account signup, and no forced ad countdown before download.",
 	},
 	{
-		q: "Does my script or exported video get uploaded to a server?",
-		a: "Never. Every frame, paper grain pattern, marker stroke, and synthesized sound effect is rendered locally inside your browser using HTML5 Canvas, Web Audio, and WebCodecs. Your text never leaves your device.",
+		q: "Do I need to install software or upload my footage?",
+		a: "No. Everything works right on this page with zero downloads, no account signup, and no file uploads. See our Privacy Policy for full details on how your text stays private on your device.",
 	},
 	{
 		q: "How does Multi-line hook mode work?",
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
 	},
 	{
 		q: "Which video format does it export for CapCut, Premiere Pro, or TikTok?",
-		a: "It exports clean constant-frame-rate MP4 (H.264 + AAC audio) by default, which drops straight into TikTok, Instagram Reels, YouTube Shorts, CapCut, Adobe Premiere Pro, DaVinci Resolve, and Final Cut Pro without conversion. If a browser does not support WebCodecs MP4, it automatically falls back to browser recording with synced audio.",
+		a: "It exports clean MP4 videos with synced audio by default, ready to drop straight into TikTok, Instagram Reels, YouTube Shorts, CapCut, Adobe Premiere Pro, DaVinci Resolve, and Final Cut Pro with zero conversion.",
 	},
 	{
 		q: "What cut speed works best for TikTok hooks vs. YouTube essays?",
@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
 	},
 	{
 		q: "Can I use these exported videos in monetized YouTube or client projects?",
-		a: "Yes. All paper textures, editorial layouts, and procedural sound effects are generated algorithmically in your browser with no copyrighted stock footage or third-party audio samples, making every download safe for commercial channels.",
+		a: "Yes. Every paper texture, newspaper layout, and sound effect is original and generated on the fly with no copyrighted stock footage or third-party audio clips, making every download safe for commercial channels.",
 	},
 ];
 
@@ -54,11 +54,11 @@ export function HomePage({
 			browserRequirements: "Requires modern browser with HTML5 Canvas",
 			screenshot: `${origin}/img/showcase-matchcut.jpg`,
 			featureList: [
-				"Browser-side 4K 60fps MP4 H.264 export",
-				"Multi-beat hook sequence generator",
+				"Instant 1080p HD and 4K 60fps MP4 export with no watermark",
+				"Multi-line hook sequence generator",
 				"Hand-drawn circle, redacted bar, and highlighter markers",
 				"Green screen and Multiply overlay modes",
-				"10-language newspaper corpus and custom background script",
+				"10-language newspaper styles and custom background text",
 			],
 			offers: {
 				"@type": "Offer",
@@ -100,7 +100,7 @@ export function HomePage({
 					<div class="hero-top">
 						<div class="eyebrow">
 							<span class="eyebrow-dot" aria-hidden="true" />
-							<span>100% Browser-Side · No Signup · No Ad Wall</span>
+							<span>Free · No Signup · No Watermark · No Ad Wall</span>
 						</div>
 						<h1>
 							Free <span class="hl-mark">Text Match Cut</span> Generator
@@ -277,19 +277,17 @@ export function HomePage({
 
 			<section class="content-section">
 				<div class="container">
-					<p class="section-kicker">Technical Craft &amp; Editing Guide</p>
-					<h2>Why Editors Choose a Pure Browser Text Match Cut Tool</h2>
+					<p class="section-kicker">Editorial Craft &amp; Editing Guide</p>
+					<h2>Built for Fast, Ready-to-Edit Text Match Cuts</h2>
 					<div class="prose-columns">
 						<div class="prose-block">
-							<h3>Deterministic Rendering Without Cloud Queues</h3>
+							<h3>Instant HD &amp; 4K Exports With Zero Wait</h3>
 							<p>
-								Traditional web video tools upload your script to remote render
-								queues, require account signup, or gate HD downloads behind a
-								watermark or forced video ad. {BRAND_NAME} runs a local Canvas
-								2D and WebCodecs pipeline directly on your hardware. Every frame
-								of your text match cut is composed individually at 30 or 60 fps
-								with optical tilt-shift depth of field so 1080p and 4K clips
-								match your live preview 1:1.
+								Traditional web video tools make you wait in render queues,
+								create an account, or sit through forced ads just to grab a
+								three-second opener. {BRAND_NAME} exports smooth 30 or 60 fps
+								MP4 clips in seconds with authentic macro depth of field, so
+								your 1080p and 4K downloads look exactly like the live preview.
 							</p>
 							<h3>Multilingual Print &amp; Custom Source Copy</h3>
 							<p>

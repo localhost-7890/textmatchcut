@@ -116,9 +116,9 @@ export function PageLayout({
 									<span>{BRAND_NAME}</span>
 								</a>
 								<p>
-									Browser-based editorial text match cut studio for short-form
-									creators and documentary editors. Runs locally on your device
-									with zero uploads, zero signup, and zero watermark.
+									Online editorial text match cut studio for short-form creators
+									and documentary editors. Create newspaper highlight hooks and
+									export crisp 1080p or 4K MP4 with no signup and no watermark.
 								</p>
 							</div>
 							<div class="footer-col">
@@ -163,7 +163,7 @@ export function PageLayout({
 						</div>
 						<div class="footer-bottom">
 							<span>
-								© 2026 {BRAND_NAME} · 100% Client-Side Video Rendering
+								© 2026 {BRAND_NAME} · Free Online Text Match Cut Studio
 							</span>
 							<span>Built for TikTok, Reels, YouTube Shorts &amp; CapCut</span>
 						</div>
