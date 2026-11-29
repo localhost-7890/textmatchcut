@@ -18,9 +18,9 @@
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Instant zero-transition theme switch (single crisp frame, zero fade smear) */
+/* Instant zero-transition theme switch for page chrome, while preserving the button's SVG morph! */
 html.theme-switching,
-html.theme-switching *,
+html.theme-switching *:not(.sun-and-moon):not(.sun-and-moon *),
 html.theme-switching *::before,
 html.theme-switching *::after {
 	transition: none !important;
@@ -157,9 +157,10 @@ html.theme-switching *::after {
 	background: var(--highlight);
 }
 
+/* Handcrafted Sun-to-Moon SVG Eclipse Morph Toggle (inspired by web.dev GUI Challenges) */
 .theme-toggle-btn {
-	width: 32px;
-	height: 32px;
+	width: 34px;
+	height: 34px;
 	padding: 0;
 	border-radius: 999px;
 	border: 1px solid var(--border);
@@ -170,22 +171,74 @@ html.theme-switching *::after {
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
+	-webkit-tap-highlight-color: transparent;
 }
 
 .theme-toggle-btn:hover {
 	border-color: var(--ink);
 }
 
-.theme-icon-sun {
-	display: none;
+.theme-toggle-btn:active .sun-and-moon {
+	transform: scale(0.88);
 }
 
-[data-theme="dark"] .theme-icon-moon {
-	display: none;
+[data-theme="dark"] .theme-toggle-btn {
+	color: var(--highlight);
+	border-color: var(--border-strong);
 }
 
-[data-theme="dark"] .theme-icon-sun {
+[data-theme="dark"] .theme-toggle-btn:hover {
+	border-color: var(--highlight);
+}
+
+.sun-and-moon {
 	display: block;
+	transition: transform 0.15s ease;
+}
+
+.sun-and-moon > :is(.moon, .sun, .sun-beams) {
+	transform-origin: center center;
+}
+
+.sun-and-moon > .sun {
+	transition: transform 0.5s cubic-bezier(0.5, 1.5, 0.75, 1.25);
+}
+
+.sun-and-moon > .sun-beams {
+	transition:
+		transform 0.5s cubic-bezier(0.5, 1.5, 0.75, 1.25),
+		opacity 0.5s cubic-bezier(0.25, 0, 0.3, 1);
+}
+
+.sun-and-moon > .moon > circle {
+	transition: transform 0.25s cubic-bezier(0, 0, 0, 1);
+}
+
+[data-theme="dark"] .sun-and-moon > .sun {
+	transform: scale(1.75);
+	transition-timing-function: cubic-bezier(0.25, 0, 0.3, 1);
+	transition-duration: 0.25s;
+}
+
+[data-theme="dark"] .sun-and-moon > .sun-beams {
+	transform: rotateZ(-25deg);
+	opacity: 0;
+	transition-duration: 0.15s;
+}
+
+[data-theme="dark"] .sun-and-moon > .moon > circle {
+	transform: translateX(-7px);
+	transition-delay: 0.22s;
+	transition-duration: 0.45s;
+	transition-timing-function: cubic-bezier(0, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sun-and-moon,
+	.sun-and-moon * {
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+	}
 }
 
 *,
