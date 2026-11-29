@@ -23,7 +23,7 @@ function seededRandom(seed: number): () => number {
 	};
 }
 
-/** Synthesize a single cut sound burst into a mono Float32Array */
+/** Synthesize a single cut sound burst with sample-rate-normalized filters */
 export function synthesizeBurst(
 	type: SoundType,
 	sampleRate: number,
@@ -32,136 +32,197 @@ export function synthesizeBurst(
 	if (type === "none") return new Float32Array(0);
 	const rand = seededRandom(seed);
 	let dur = 0.085;
-	if (type === "paper") dur = 0.11;
-	if (type === "shutter") dur = 0.09;
-	if (type === "film") dur = 0.06;
-	if (type === "typewriter") dur = 0.075;
-	if (type === "flash") dur = 0.065;
+	if (type === "paper") dur = 0.1;
+	if (type === "shutter") dur = 0.085;
+	if (type === "film") dur = 0.055;
+	if (type === "typewriter") dur = 0.07;
+	if (type === "flash") dur = 0.06;
 
 	const len = Math.floor(sampleRate * dur);
 	const out = new Float32Array(len);
 
+	// Sample-rate-normalized 1-pole LP (~3.2kHz) & HP (~900Hz) coefficients
+	const dt = 1 / sampleRate;
+	const rcLp = 1 / (2 * Math.PI * 3200);
+	const alphaLp = dt / (rcLp + dt);
+	const rcHp = 1 / (2 * Math.PI * 900);
+	const alphaHp = rcHp / (rcHp + dt);
+
 	let lp = 0;
 	let hpPrevIn = 0;
 	let hpPrevOut = 0;
+	const filmFreq = 760 + rand() * 55;
 
 	for (let i = 0; i < len; i++) {
 		const t = i / sampleRate;
 		const white = rand() * 2 - 1;
 
 		if (type === "paper") {
-			// Bandpass rustle with soft attack & crisp decay
 			const env =
-				Math.sin(Math.min(1, t / 0.012) * Math.PI * 0.5) *
-				Math.exp(-t * 28);
-			lp = lp + 0.32 * (white - lp);
-			const hp = 0.88 * (hpPrevOut + lp - hpPrevIn);
+				Math.sin(Math.min(1, t / 0.01) * Math.PI * 0.5) * Math.exp(-t * 32);
+			lp = lp + alphaLp * (white - lp);
+			const hp = alphaHp * (hpPrevOut + lp - hpPrevIn);
 			hpPrevIn = lp;
 			hpPrevOut = hp;
 			out[i] = hp * env * 0.72;
 		} else if (type === "shutter") {
-			// Two crisp mechanical clicks 32ms apart
-			const click1 = Math.exp(-t * 140) * (white * 0.6 + Math.sin(t * 2 * Math.PI * 1900) * 0.4);
-			const t2 = t - 0.032;
+			const click1 =
+				Math.exp(-t * 145) *
+				(white * 0.58 + Math.sin(t * 2 * Math.PI * 1900) * 0.38);
+			const t2 = t - 0.03;
 			const click2 =
 				t2 > 0
-					? Math.exp(-t2 * 160) *
-						(white * 0.5 + Math.sin(t2 * 2 * Math.PI * 1450) * 0.35)
+					? Math.exp(-t2 * 165) *
+						(white * 0.48 + Math.sin(t2 * 2 * Math.PI * 1450) * 0.34)
 					: 0;
-			out[i] = (click1 + click2 * 0.75) * 0.65;
+			out[i] = (click1 + click2 * 0.75) * 0.62;
 		} else if (type === "film") {
-			// Subtle 16mm gate advance tick
-			const env = Math.exp(-t * 95);
-			const tone = Math.sin(t * 2 * Math.PI * (780 + rand() * 40)) * 0.45;
-			out[i] = (tone + white * 0.35) * env * 0.55;
+			const env = Math.exp(-t * 98);
+			const tone = Math.sin(t * 2 * Math.PI * filmFreq) * 0.44;
+			out[i] = (tone + white * 0.34) * env * 0.54;
 		} else if (type === "typewriter") {
-			// Metallic transient + body thud
-			const strike = Math.exp(-t * 120) * Math.sin(t * 2 * Math.PI * 3200) * 0.45;
-			const thud = Math.exp(-t * 65) * Math.sin(t * 2 * Math.PI * 240) * 0.5;
-			const click = Math.exp(-t * 180) * white * 0.55;
-			out[i] = (strike + thud + click) * 0.65;
+			const strike =
+				Math.exp(-t * 125) * Math.sin(t * 2 * Math.PI * 3200) * 0.42;
+			const thud =
+				Math.exp(-t * 68) * Math.sin(t * 2 * Math.PI * 240) * 0.48;
+			const click = Math.exp(-t * 185) * white * 0.52;
+			out[i] = (strike + thud + click) * 0.62;
 		} else if (type === "flash") {
-			// Clean soft pop
 			const freq = 520 * Math.exp(-t * 45) + 95;
 			const env = Math.exp(-t * 58);
-			out[i] = (Math.sin(t * 2 * Math.PI * freq) * 0.65 + white * 0.15) * env * 0.6;
+			out[i] =
+				(Math.sin(t * 2 * Math.PI * freq) * 0.62 + white * 0.14) * env * 0.58;
 		}
 	}
 	return out;
 }
 
 let sharedAudioCtx: AudioContext | null = null;
+const bufferCache = new Map<string, AudioBuffer[]>();
 
-function getAudioCtx(): AudioContext | null {
+export function getAudioCtx(): AudioContext | null {
 	const Ctx =
 		window.AudioContext ||
 		(window as unknown as { webkitAudioContext?: typeof AudioContext })
 			.webkitAudioContext;
 	if (!Ctx) return null;
 	if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
-	if (sharedAudioCtx.state === "suspended") {
-		void sharedAudioCtx.resume();
-	}
 	return sharedAudioCtx;
 }
 
-export function playSfxPreview(type: SoundType): void {
-	if (type === "none") return;
+export async function unlockAudio(): Promise<AudioContext | null> {
 	const ctx = getAudioCtx();
-	if (!ctx) return;
-	const sr = ctx.sampleRate;
-	// Play 3 rapid cuts so user hears the rhythm
+	if (!ctx) return null;
+	if (ctx.state === "suspended") {
+		try {
+			await ctx.resume();
+		} catch {
+			return null;
+		}
+	}
+	return ctx;
+}
+
+function getCachedVariant(
+	ctx: AudioContext,
+	type: SoundType,
+	variantIdx: number,
+): AudioBuffer | null {
+	if (type === "none") return null;
+	const key = `${type}:${ctx.sampleRate}`;
+	let variants = bufferCache.get(key);
+	if (!variants) {
+		variants = [];
+		for (let v = 0; v < 5; v++) {
+			const samples = synthesizeBurst(type, ctx.sampleRate, 7001 + v * 173);
+			const buf = ctx.createBuffer(1, Math.max(1, samples.length), ctx.sampleRate);
+			buf.getChannelData(0).set(samples);
+			variants.push(buf);
+		}
+		bufferCache.set(key, variants);
+	}
+	return variants[((variantIdx % variants.length) + variants.length) % variants.length];
+}
+
+export async function playSfxPreview(type: SoundType): Promise<void> {
+	if (type === "none") return;
+	const ctx = await unlockAudio();
+	if (!ctx || ctx.state !== "running") return;
 	for (let k = 0; k < 3; k++) {
-		const samples = synthesizeBurst(type, sr, 9101 + k * 77);
-		const buf = ctx.createBuffer(1, samples.length, sr);
-		buf.getChannelData(0).set(samples);
+		const buf = getCachedVariant(ctx, type, k);
+		if (!buf) continue;
 		const src = ctx.createBufferSource();
+		const gain = ctx.createGain();
+		gain.gain.value = 0.65;
 		src.buffer = buf;
-		src.connect(ctx.destination);
-		src.start(ctx.currentTime + k * 0.1);
+		src.connect(gain);
+		gain.connect(ctx.destination);
+		src.onended = () => {
+			src.disconnect();
+			gain.disconnect();
+		};
+		src.start(ctx.currentTime + k * 0.095);
 	}
 }
 
-export function playSingleCutSfx(type: SoundType, seed: number): void {
+export function playSingleCutSfx(type: SoundType, cutIndex: number): void {
 	if (type === "none") return;
 	const ctx = getAudioCtx();
-	if (!ctx) return;
-	const sr = ctx.sampleRate;
-	const samples = synthesizeBurst(type, sr, seed);
-	if (samples.length === 0) return;
-	const buf = ctx.createBuffer(1, samples.length, sr);
-	buf.getChannelData(0).set(samples);
+	// Only schedule when running so suspended contexts never burst stacked audio on resume
+	if (!ctx || ctx.state !== "running") return;
+	const buf = getCachedVariant(ctx, type, cutIndex);
+	if (!buf) return;
 	const src = ctx.createBufferSource();
-	src.buffer = buf;
 	const gain = ctx.createGain();
-	gain.gain.value = 0.55;
+	gain.gain.value = 0.65;
+	src.buffer = buf;
 	src.connect(gain);
 	gain.connect(ctx.destination);
+	src.onended = () => {
+		src.disconnect();
+		gain.disconnect();
+	};
 	src.start();
 }
 
-/** Render a full synced PCM mono track matching every cut transition timestamp */
+/**
+ * Render a frame-accurate synced PCM mono track triggered on exact video cut transition frames
+ * with soft tanh limiting to prevent clipping at high cuts/s.
+ */
 export function renderSyncedTrack(
 	type: SoundType,
 	durationSec: number,
 	cutsPerSecond: number,
+	fps: number,
 	sampleRate = 48000,
 ): Float32Array {
 	const totalSamples = Math.ceil(durationSec * sampleRate);
 	const track = new Float32Array(totalSamples);
 	if (type === "none") return track;
 
-	const cutInterval = 1 / Math.max(1, cutsPerSecond);
-	const numCuts = Math.ceil(durationSec / cutInterval);
+	const totalFrames = Math.round(durationSec * fps);
+	let prevCutIdx = -1;
+	let burstCount = 0;
 
-	for (let c = 0; c < numCuts; c++) {
-		const startSample = Math.floor(c * cutInterval * sampleRate);
-		const burst = synthesizeBurst(type, sampleRate, 4049 + c * 131);
-		for (let i = 0; i < burst.length; i++) {
-			const idx = startSample + i;
-			if (idx >= totalSamples) break;
-			track[idx] = Math.max(-0.98, Math.min(0.98, track[idx] + burst[i]));
+	for (let f = 0; f < totalFrames; f++) {
+		const timeSec = f / fps;
+		const cutIdx = Math.floor(timeSec * cutsPerSecond);
+		if (cutIdx !== prevCutIdx) {
+			prevCutIdx = cutIdx;
+			const startSample = Math.floor(timeSec * sampleRate);
+			const burst = synthesizeBurst(type, sampleRate, 4049 + burstCount * 131);
+			burstCount++;
+			for (let i = 0; i < burst.length; i++) {
+				const idx = startSample + i;
+				if (idx >= totalSamples) break;
+				track[idx] += burst[i] * 0.72;
+			}
 		}
+	}
+
+	// Soft limiter to prevent hard clipping when bursts overlap at 16-24 cuts/s
+	for (let i = 0; i < track.length; i++) {
+		track[i] = Math.tanh(track[i]);
 	}
 	return track;
 }

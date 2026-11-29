@@ -1,66 +1,125 @@
 import { Hono } from "hono";
+import { raw } from "hono/html";
 import { HomePage } from "./pages/home.tsx";
-import { InnerToolPage, LegalPage } from "./pages/inner.tsx";
+import { InnerToolPage, LegalPage, NotFoundPage } from "./pages/inner.tsx";
 
 const app = new Hono();
 
-function getOrigin(urlStr: string): string {
+/**
+ * Only allow search-engine indexing on the official production domain(s).
+ * Staging subdomains (e.g., textmatchcut.uesd.io, *.workers.dev) automatically emit
+ * X-Robots-Tag: noindex, nofollow to avoid duplicate-content conflicts when launching .com.
+ * Add "textmatchcut.uesd.io" here only if you explicitly decide to index the staging subdomain.
+ */
+const INDEXABLE_HOSTS = new Set(["textmatchlab.com", "www.textmatchlab.com"]);
+
+function getRequestContext(urlStr: string): {
+	origin: string;
+	indexable: boolean;
+} {
 	const u = new URL(urlStr);
-	return `${u.protocol}//${u.host}`;
+	const host = u.hostname.toLowerCase();
+	const indexable = INDEXABLE_HOSTS.has(host);
+	const canonicalHost =
+		host === "www.textmatchlab.com" ? "textmatchlab.com" : u.host;
+	return {
+		origin: `${u.protocol}//${canonicalHost}`,
+		indexable,
+	};
 }
 
+// Global middleware: trailing-slash 301 normalization + security & indexing headers
+app.use("*", async (c, next) => {
+	const url = new URL(c.req.url);
+
+	// 301 normalize www -> apex on production domain
+	if (url.hostname.toLowerCase() === "www.textmatchlab.com") {
+		url.hostname = "textmatchlab.com";
+		return c.redirect(url.toString(), 301);
+	}
+
+	// 301 strip trailing slash on non-root paths
+	if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+		url.pathname = url.pathname.replace(/\/+$/, "");
+		return c.redirect(url.toString(), 301);
+	}
+
+	await next();
+
+	const { indexable } = getRequestContext(c.req.url);
+	c.header("X-Content-Type-Options", "nosniff");
+	c.header("X-Frame-Options", "DENY");
+	c.header("Referrer-Policy", "strict-origin-when-cross-origin");
+	c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+	if (!indexable) {
+		c.header("X-Robots-Tag", "noindex, nofollow, noarchive");
+	}
+});
+
+// Merge /text-match-cut-generator -> / via 301 to eliminate keyword cannibalization
+app.get("/text-match-cut-generator", (c) => c.redirect("/", 301));
+
 app.get("/", (c) => {
-	const origin = getOrigin(c.req.url);
+	const { origin, indexable } = getRequestContext(c.req.url);
+	c.header("Cache-Control", "public, max-age=300, s-maxage=3600");
 	return c.html(
 		<>
-			{"<!DOCTYPE html>"}
-			<HomePage origin={origin} />
+			{raw("<!DOCTYPE html>")}
+			<HomePage origin={origin} indexable={indexable} />
 		</>,
 	);
 });
 
 for (const routePath of [
-	"/text-match-cut-generator",
 	"/match-cut-edit",
 	"/match-cut-transition",
+	"/newspaper-highlight-effect",
 ]) {
 	app.get(routePath, (c) => {
-		const origin = getOrigin(c.req.url);
+		const { origin, indexable } = getRequestContext(c.req.url);
+		c.header("Cache-Control", "public, max-age=300, s-maxage=3600");
 		return c.html(
 			<>
-				{"<!DOCTYPE html>"}
-				<InnerToolPage path={routePath} origin={origin} />
+				{raw("<!DOCTYPE html>")}
+				<InnerToolPage path={routePath} origin={origin} indexable={indexable} />
 			</>,
 		);
 	});
 }
 
-for (const slug of ["about", "privacy", "terms"] as const) {
+for (const slug of ["about", "contact", "privacy", "terms"] as const) {
 	app.get(`/${slug}`, (c) => {
-		const origin = getOrigin(c.req.url);
+		const { origin, indexable } = getRequestContext(c.req.url);
+		c.header("Cache-Control", "public, max-age=600, s-maxage=3600");
 		return c.html(
 			<>
-				{"<!DOCTYPE html>"}
-				<LegalPage slug={slug} origin={origin} />
+				{raw("<!DOCTYPE html>")}
+				<LegalPage slug={slug} origin={origin} indexable={indexable} />
 			</>,
 		);
 	});
 }
 
 app.get("/robots.txt", (c) => {
-	const origin = getOrigin(c.req.url);
+	const { origin, indexable } = getRequestContext(c.req.url);
+	c.header("Cache-Control", "public, max-age=3600");
+	if (!indexable) {
+		// Keep Allow: / so crawlers can read X-Robots-Tag: noindex, but omit Sitemap on staging!
+		return c.text("User-agent: *\nAllow: /\n");
+	}
 	return c.text(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 });
 
 app.get("/sitemap.xml", (c) => {
-	const origin = getOrigin(c.req.url);
-	const today = "2026-11-29";
+	const { origin } = getRequestContext(c.req.url);
+	const lastmod = "2026-11-29";
 	const urls = [
 		{ loc: "/", prio: "1.0" },
-		{ loc: "/text-match-cut-generator", prio: "0.9" },
 		{ loc: "/match-cut-edit", prio: "0.9" },
 		{ loc: "/match-cut-transition", prio: "0.9" },
+		{ loc: "/newspaper-highlight-effect", prio: "0.9" },
 		{ loc: "/about", prio: "0.4" },
+		{ loc: "/contact", prio: "0.4" },
 		{ loc: "/privacy", prio: "0.3" },
 		{ loc: "/terms", prio: "0.3" },
 	];
@@ -70,28 +129,28 @@ ${urls
 	.map(
 		(u) => `  <url>
     <loc>${origin}${u.loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <priority>${u.prio}</priority>
   </url>`,
 	)
 	.join("\n")}
 </urlset>`;
-	return c.body(xml, 200, { "Content-Type": "application/xml; charset=utf-8" });
+	return c.body(xml, 200, {
+		"Content-Type": "application/xml; charset=utf-8",
+		"Cache-Control": "public, max-age=3600",
+	});
 });
 
-app.get("/og-image.svg", (c) => {
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#FAF8F4"/>
-  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#FFFFFF" stroke="#E5DFD3" stroke-width="3"/>
-  <rect x="128" y="255" width="540" height="92" rx="12" fill="#FFE548" transform="rotate(-1.2 398 301)"/>
-  <text x="128" y="210" font-family="Georgia, serif" font-size="36" fill="#575249">MatchCutLab · 100% Browser-Side</text>
-  <text x="142" y="324" font-family="Georgia, serif" font-weight="700" font-size="78" fill="#141311">Text Match Cut</text>
-  <text x="128" y="420" font-family="-apple-system, sans-serif" font-size="32" fill="#575249">Free Online Video Generator · 4K 60fps MP4 · No Watermark</text>
-</svg>`;
-	return c.body(svg, 200, {
-		"Content-Type": "image/svg+xml; charset=utf-8",
-		"Cache-Control": "public, max-age=86400",
-	});
+app.notFound((c) => {
+	const { origin } = getRequestContext(c.req.url);
+	c.header("X-Robots-Tag", "noindex, nofollow");
+	return c.html(
+		<>
+			{raw("<!DOCTYPE html>")}
+			<NotFoundPage origin={origin} />
+		</>,
+		404,
+	);
 });
 
 export default {

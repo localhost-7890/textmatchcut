@@ -1,10 +1,14 @@
 import type { Child } from "hono/jsx";
 
+export const ASSET_VER = "20261129v2";
+export const BRAND_NAME = "TextMatchLab";
+
 export interface PageMeta {
 	title: string;
 	description: string;
 	path: string;
 	origin: string;
+	indexable: boolean;
 	activeNav?: string;
 	jsonLd?: Record<string, unknown>[];
 	includeAppJs?: boolean;
@@ -18,7 +22,19 @@ export function PageLayout({
 	children: Child;
 }) {
 	const canonical = `${meta.origin}${meta.path === "/" ? "/" : meta.path}`;
-	const ogImage = `${meta.origin}/og-image.svg`;
+	const ogImage = `${meta.origin}/og-image.png`;
+	const robotsContent = meta.indexable
+		? "index, follow, max-image-preview:large, max-snippet:-1"
+		: "noindex, nofollow, noarchive";
+
+	const websiteSchema = {
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: BRAND_NAME,
+		url: `${meta.origin}/`,
+	};
+
+	const allSchemas = [websiteSchema, ...(meta.jsonLd ?? [])];
 
 	return (
 		<html lang="en">
@@ -30,27 +46,33 @@ export function PageLayout({
 				/>
 				<title>{meta.title}</title>
 				<meta name="description" content={meta.description} />
-				<meta
-					name="robots"
-					content="index, follow, max-image-preview:large, max-snippet:-1"
-				/>
+				<meta name="robots" content={robotsContent} />
 				<link rel="canonical" href={canonical} />
+				<link rel="icon" href="/favicon.ico" sizes="32x32" />
 				<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 				<meta property="og:type" content="website" />
-				<meta property="og:site_name" content="MatchCutLab" />
+				<meta property="og:site_name" content={BRAND_NAME} />
 				<meta property="og:title" content={meta.title} />
 				<meta property="og:description" content={meta.description} />
 				<meta property="og:url" content={canonical} />
 				<meta property="og:image" content={ogImage} />
+				<meta property="og:image:type" content="image/png" />
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+				<meta
+					property="og:image:alt"
+					content="TextMatchLab free browser-based text match cut video generator"
+				/>
 
 				<meta name="twitter:card" content="summary_large_image" />
 				<meta name="twitter:title" content={meta.title} />
 				<meta name="twitter:description" content={meta.description} />
 				<meta name="twitter:image" content={ogImage} />
 
-				<link rel="stylesheet" href="/styles.css" />
-				{meta.jsonLd?.map((schema, i) => (
+				<link rel="stylesheet" href={`/styles.css?v=${ASSET_VER}`} />
+				{allSchemas.map((schema, i) => (
 					<script
 						key={i}
 						type="application/ld+json"
@@ -61,11 +83,11 @@ export function PageLayout({
 			<body>
 				<header class="site-header">
 					<div class="container header-inner">
-						<a href="/" class="brand" aria-label="Text Match Cut Home">
+						<a href="/" class="brand" aria-label={`${BRAND_NAME} Home`}>
 							<span class="brand-mark" aria-hidden="true">
-								MC
+								TM
 							</span>
-							<span>MatchCutLab</span>
+							<span>{BRAND_NAME}</span>
 						</a>
 						<nav class="site-nav" aria-label="Primary navigation">
 							<a
@@ -73,12 +95,6 @@ export function PageLayout({
 								class={meta.activeNav === "home" ? "active" : ""}
 							>
 								Text Match Cut
-							</a>
-							<a
-								href="/text-match-cut-generator"
-								class={meta.activeNav === "generator" ? "active" : ""}
-							>
-								Generator
 							</a>
 							<a
 								href="/match-cut-edit"
@@ -90,9 +106,15 @@ export function PageLayout({
 								href="/match-cut-transition"
 								class={meta.activeNav === "transition" ? "active" : ""}
 							>
-								Transition
+								Match Cut Transition
 							</a>
-							<a href="/#faq" class="nav-pill">
+							<a
+								href="/newspaper-highlight-effect"
+								class={meta.activeNav === "newspaper" ? "active" : ""}
+							>
+								Newspaper Highlight
+							</a>
+							<a href="#faq" class="nav-pill">
 								FAQ
 							</a>
 						</nav>
@@ -107,33 +129,31 @@ export function PageLayout({
 							<div class="footer-col">
 								<a href="/" class="brand">
 									<span class="brand-mark" aria-hidden="true">
-										MC
+										TM
 									</span>
-									<span>MatchCutLab</span>
+									<span>{BRAND_NAME}</span>
 								</a>
 								<p>
-									Browser-based editorial text match cut maker for short-form
-									creators and documentary editors. Runs locally in your
-									browser with zero uploads, zero signup, and zero watermark.
+									Browser-based editorial text match cut studio for short-form
+									creators and documentary editors. Runs locally on your device
+									with zero uploads, zero signup, and zero watermark.
 								</p>
 							</div>
 							<div class="footer-col">
 								<p class="footer-heading">Tools</p>
 								<ul class="footer-links">
 									<li>
-										<a href="/">Text Match Cut Online</a>
+										<a href="/">Text Match Cut</a>
 									</li>
 									<li>
-										<a href="/text-match-cut-generator">
-											Text Match Cut Generator
-										</a>
+										<a href="/match-cut-edit">Match Cut Edit</a>
 									</li>
 									<li>
-										<a href="/match-cut-edit">Match Cut Edit Studio</a>
+										<a href="/match-cut-transition">Match Cut Transition</a>
 									</li>
 									<li>
-										<a href="/match-cut-transition">
-											Match Cut Transition Maker
+										<a href="/newspaper-highlight-effect">
+											Newspaper Highlight Effect
 										</a>
 									</li>
 								</ul>
@@ -142,7 +162,10 @@ export function PageLayout({
 								<p class="footer-heading">Info</p>
 								<ul class="footer-links">
 									<li>
-										<a href="/about">About MatchCutLab</a>
+										<a href="/about">About {BRAND_NAME}</a>
+									</li>
+									<li>
+										<a href="/contact">Contact</a>
 									</li>
 									<li>
 										<a href="/privacy">Privacy Policy</a>
@@ -150,15 +173,12 @@ export function PageLayout({
 									<li>
 										<a href="/terms">Terms of Use</a>
 									</li>
-									<li>
-										<a href="/sitemap.xml">Sitemap</a>
-									</li>
 								</ul>
 							</div>
 						</div>
 						<div class="footer-bottom">
 							<span>
-								© 2026 MatchCutLab · 100% Client-Side Video Rendering
+								© 2026 {BRAND_NAME} · 100% Client-Side Video Rendering
 							</span>
 							<span>Built for TikTok, Reels, YouTube Shorts &amp; CapCut</span>
 						</div>
@@ -166,7 +186,7 @@ export function PageLayout({
 				</footer>
 
 				{meta.includeAppJs !== false && (
-					<script src="/app.js" defer></script>
+					<script src={`/app.js?v=${ASSET_VER}`} defer></script>
 				)}
 			</body>
 		</html>
