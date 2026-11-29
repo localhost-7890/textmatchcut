@@ -849,6 +849,26 @@ function initStudio(): void {
 		syncControlsToConfig();
 		renderStaticCurrentFrame();
 	});
+	document.getElementById("post-cover-png")?.addEventListener("click", () => {
+		const dims = getPreviewDimensions(cfg.aspect);
+		const hdCanvas = document.createElement("canvas");
+		hdCanvas.width = dims.width * 2;
+		hdCanvas.height = dims.height * 2;
+		const hctx = hdCanvas.getContext("2d");
+		if (!hctx) return;
+		renderFrame(hctx, hdCanvas.width, hdCanvas.height, cfg, layouts, pausedElapsed, true);
+		const slug =
+			(cfg.highlightWord || cfg.phrase || "text-match-cut")
+				.toLowerCase()
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/^-|-$/g, "") || "text-match-cut";
+		const a = document.createElement("a");
+		a.href = hdCanvas.toDataURL("image/png");
+		a.download = `${slug}-cover-textmatchlab.png`;
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+	});
 
 	// Example prompt cards & platform preset buttons
 	document

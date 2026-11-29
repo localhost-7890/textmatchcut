@@ -811,6 +811,23 @@ export function renderFrame(
 		);
 		ctx.fillStyle = grad;
 		ctx.fillRect(0, 0, width, height);
+
+		// Subtle editorial paper fold crease / studio directional light sheen
+		const sheen = ctx.createLinearGradient(0, 0, width, height);
+		if (palette.isDark) {
+			sheen.addColorStop(0, "rgba(255,255,255,0.03)");
+			sheen.addColorStop(0.49, "rgba(255,255,255,0)");
+			sheen.addColorStop(0.51, "rgba(0,0,0,0.08)");
+			sheen.addColorStop(1, "rgba(0,0,0,0.02)");
+		} else {
+			sheen.addColorStop(0, "rgba(255,255,255,0.09)");
+			sheen.addColorStop(0.49, "rgba(255,255,255,0)");
+			sheen.addColorStop(0.505, "rgba(45,35,20,0.045)");
+			sheen.addColorStop(0.52, "rgba(255,255,255,0.04)");
+			sheen.addColorStop(1, "rgba(30,22,12,0.03)");
+		}
+		ctx.fillStyle = sheen;
+		ctx.fillRect(0, 0, width, height);
 	}
 
 	// 9. Optional TikTok / Reels Safe Zone guide (PREVIEW ONLY — never baked into export!)

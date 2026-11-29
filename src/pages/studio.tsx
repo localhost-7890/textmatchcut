@@ -500,6 +500,9 @@ export function StudioWorkspace({ preset }: { preset: StudioPreset }) {
 
 					<div id="post-export-bar" class="post-export-bar">
 						<strong>Exported!</strong>
+						<button type="button" id="post-cover-png" class="bpm-chip">
+							Save Cover PNG
+						</button>
 						<button type="button" id="post-switch-169" class="bpm-chip">
 							Flip 16:9 / 9:16
 						</button>

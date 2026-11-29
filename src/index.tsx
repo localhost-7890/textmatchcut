@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { raw } from "hono/html";
 import { HomePage } from "./pages/home.tsx";
 import { InnerToolPage, LegalPage, NotFoundPage } from "./pages/inner.tsx";
+import { TemplatesPage } from "./pages/templates.tsx";
 
 const app = new Hono();
 
@@ -95,6 +96,17 @@ for (const routePath of [
 	});
 }
 
+app.get("/templates", (c) => {
+	const { origin, indexable } = getRequestContext(c.req.url);
+	c.header("Cache-Control", "public, max-age=300, s-maxage=3600");
+	return c.html(
+		<>
+			{raw("<!DOCTYPE html>")}
+			<TemplatesPage origin={origin} indexable={indexable} />
+		</>,
+	);
+});
+
 for (const slug of ["about", "contact", "privacy", "terms"] as const) {
 	app.get(`/${slug}`, (c) => {
 		const { origin, indexable } = getRequestContext(c.req.url);
@@ -129,6 +141,7 @@ app.get("/sitemap.xml", (c) => {
 		{ loc: "/match-cut-edit", prio: "0.9" },
 		{ loc: "/match-cut-transition", prio: "0.9" },
 		{ loc: "/newspaper-highlight-effect", prio: "0.9" },
+		{ loc: "/templates", prio: "0.8" },
 		{ loc: "/about", prio: "0.4" },
 		{ loc: "/contact", prio: "0.4" },
 		{ loc: "/privacy", prio: "0.3" },

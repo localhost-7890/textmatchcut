@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v3";
+export const ASSET_VER = "20261129v4";
 export const BRAND_NAME = "TextMatchLab";
 
 export interface PageMeta {
@@ -115,6 +115,12 @@ export function PageLayout({
 							>
 								Newspaper Highlight
 							</a>
+							<a
+								href="/templates"
+								class={meta.activeNav === "templates" ? "active" : ""}
+							>
+								Templates
+							</a>
 							<a href={faqHref} class="nav-pill">
 								FAQ
 							</a>
@@ -156,6 +162,9 @@ export function PageLayout({
 										<a href="/newspaper-highlight-effect">
 											Newspaper Highlight Effect
 										</a>
+									</li>
+									<li>
+										<a href="/templates">Templates Gallery</a>
 									</li>
 								</ul>
 							</div>
