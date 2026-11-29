@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v4";
+export const ASSET_VER = "20261129v5";
 export const BRAND_NAME = "TextMatchLab";
 
 export interface PageMeta {
@@ -27,6 +27,7 @@ export function PageLayout({
 		? "index, follow, max-image-preview:large, max-snippet:-1"
 		: "noindex, nofollow, noarchive";
 	const faqHref = meta.includeAppJs === false ? "/#faq" : "#faq";
+	const examplesHref = meta.path === "/" ? "#examples" : "/#examples";
 
 	const websiteSchema = {
 		"@context": "https://schema.org",
@@ -91,35 +92,9 @@ export function PageLayout({
 							<span>{BRAND_NAME}</span>
 						</a>
 						<nav class="site-nav" aria-label="Primary navigation">
-							<a
-								href="/"
-								class={meta.activeNav === "home" ? "active" : ""}
-							>
-								Text Match Cut
-							</a>
-							<a
-								href="/match-cut-edit"
-								class={meta.activeNav === "edit" ? "active" : ""}
-							>
-								Match Cut Edit
-							</a>
-							<a
-								href="/match-cut-transition"
-								class={meta.activeNav === "transition" ? "active" : ""}
-							>
-								Match Cut Transition
-							</a>
-							<a
-								href="/newspaper-highlight-effect"
-								class={meta.activeNav === "newspaper" ? "active" : ""}
-							>
-								Newspaper Highlight
-							</a>
-							<a
-								href="/templates"
-								class={meta.activeNav === "templates" ? "active" : ""}
-							>
-								Templates
+							<a href={examplesHref}>Examples</a>
+							<a href="/about" class={meta.activeNav === "about" ? "active" : ""}>
+								About
 							</a>
 							<a href={faqHref} class="nav-pill">
 								FAQ

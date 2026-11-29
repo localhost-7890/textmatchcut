@@ -8,27 +8,27 @@ const FAQ_ITEMS = [
 	},
 	{
 		q: "Is this text match cut generator completely free with no watermark?",
-		a: "Yes. You can preview, customize, and export every video in 720p, 1080p, 2K, or 4K at up to 60 fps with zero watermark, no account signup, and no forced ad countdown before download.",
+		a: "Yes. You can preview, customize, and export every video in 1080p HD or 4K Ultra at 30 or 60 fps with zero watermark, no account signup, and no forced ad countdown before download.",
 	},
 	{
 		q: "Does my script or exported video get uploaded to a server?",
 		a: "Never. Every frame, paper grain pattern, marker stroke, and synthesized sound effect is rendered locally inside your browser using HTML5 Canvas, Web Audio, and WebCodecs. Your text never leaves your device.",
 	},
 	{
-		q: "How does Multi-Beat Hook mode work?",
-		a: "Switch to the Multi-Beat Hook tab above and enter 2 to 6 short lines—one per line. Wrap any word in asterisks like *AI* to pin it as the focal anchor for that beat. The studio automatically stitches every beat into one seamless opening sequence.",
+		q: "How does Multi-line hook mode work?",
+		a: "Click “+ Multi-line script” above the text input and enter 2 to 6 short lines—one per line. Wrap any word in asterisks like *AI* to pin it as the focal anchor for that beat. The studio automatically stitches every beat on clean cut boundaries into one seamless opening sequence.",
 	},
 	{
-		q: "Which video format should I export for CapCut, Premiere Pro, or TikTok?",
-		a: "Keep the default MP4 (H.264) format for TikTok, Instagram Reels, YouTube Shorts, CapCut, Adobe Premiere Pro, DaVinci Resolve, and Final Cut Pro. If your browser does not support hardware WebCodecs MP4, the exporter automatically falls back to WebM with synced audio so downloads always succeed.",
+		q: "Which video format does it export for CapCut, Premiere Pro, or TikTok?",
+		a: "It exports clean constant-frame-rate MP4 (H.264 + AAC audio) by default, which drops straight into TikTok, Instagram Reels, YouTube Shorts, CapCut, Adobe Premiere Pro, DaVinci Resolve, and Final Cut Pro without conversion. If a browser does not support WebCodecs MP4, it automatically falls back to browser recording with synced audio.",
 	},
 	{
-		q: "How do I sync cut speed to music BPM?",
-		a: "Click the Tap BPM button while listening to your soundtrack to lock the rhythm automatically, or divide your song's BPM by 30 for two cuts per beat. For example, a 120 BPM track pairs cleanly with 4 cuts per second.",
+		q: "What cut speed works best for TikTok hooks vs. YouTube essays?",
+		a: "Use Viral (12 cuts/s) or Fast (16 cuts/s) for energetic TikTok, Reels, and YouTube Shorts hooks. For documentary narration and YouTube video essays, Slow (6 cuts/s) keeps shifting headlines and mastheads readable while locking attention on your highlighted word.",
 	},
 	{
 		q: "Can I export Green Screen or Pure White overlays to blend over B-roll?",
-		a: "Yes. Pick the Green Screen or White Multiply preset chip at the top of the studio (or open More options → Background mode). Chroma-key the green background in CapCut or Premiere, or drop Pure White onto an overlay track set to Multiply blend mode.",
+		a: "Yes. Open Pro & Editor Settings → Export backdrop and choose Green Screen (#00FF00) for one-click chroma keying, or Pure White (Multiply) to overlay ink and highlighter directly over footage using Multiply blend mode in CapCut, Premiere Pro, or DaVinci Resolve.",
 	},
 	{
 		q: "Can I use these exported videos in monetized YouTube or client projects?",
@@ -87,7 +87,7 @@ export function HomePage({
 			meta={{
 				title: `Text Match Cut — Free Online Generator | ${BRAND_NAME}`,
 				description:
-					"Make a free text match cut video in your browser. Highlight a word, tap BPM speed, pick paper or green screen, and export 4K 60fps MP4 with no watermark.",
+					"Make a free text match cut video in your browser. Highlight any word, pick an editorial newspaper style, and export 1080p or 4K MP4 with zero watermark.",
 				path: "/",
 				origin,
 				indexable,
@@ -247,90 +247,29 @@ export function HomePage({
 					<div class="card-grid-3">
 						<article class="editorial-card">
 							<span class="step-num">STEP 01</span>
-							<h3>Enter Your Hook or Multi-Beat Script</h3>
+							<h3>Type Your Phrase or Multi-Line Hook</h3>
 							<p class="related-link-desc">
-								Type one short phrase or switch to Multi-Beat Hook mode to chain
-								up to six rapid beats into one continuous opening sequence.
+								Enter a short phrase—or toggle Multi-line script to chain up to
+								six sequential beats into one continuous opening hook.
 							</p>
 						</article>
 						<article class="editorial-card">
 							<span class="step-num">STEP 02</span>
-							<h3>Pin Your Anchor &amp; Marker Style</h3>
+							<h3>Highlight a Word &amp; Pick a Style</h3>
 							<p class="related-link-desc">
 								Tap any word pill (supports English, Chinese, Japanese, Korean,
-								and European scripts) and pick highlighter, hand-drawn circle,
-								or redacted invert bar.
+								and European scripts) and switch between Vox Newsroom, Red
+								Circle, Redacted Bar, or Dark Thriller.
 							</p>
 						</article>
 						<article class="editorial-card">
 							<span class="step-num">STEP 03</span>
-							<h3>Sync BPM &amp; Export Clean MP4</h3>
+							<h3>Pick Aspect &amp; Export Clean MP4</h3>
 							<p class="related-link-desc">
-								Tap BPM to lock cuts to your soundtrack, toggle TikTok Safe Zone
-								to check framing, and export constant-frame-rate MP4 straight
-								from your browser.
+								Switch 9:16, 1:1, or 16:9 directly above the live preview,
+								toggle Safe Zone on vertical clips, and download clean 1080p or
+								4K MP4 straight from your browser.
 							</p>
-						</article>
-					</div>
-				</div>
-			</section>
-
-			<section class="content-section">
-				<div class="container">
-					<p class="section-kicker">Built for Short-Form &amp; Long-Form</p>
-					<h2>Export Presets for Every Social Feed</h2>
-					<p class="section-lead">
-						Match your export geometry to the platform before dropping the clip
-						into CapCut, Premiere Pro, or DaVinci Resolve so captions and side
-						buttons never cover your focal word.
-					</p>
-					<div class="card-grid-3">
-						<article class="editorial-card">
-							<h3>TikTok, Reels &amp; Shorts (9:16)</h3>
-							<p class="related-link-desc">
-								Full vertical 1080×1920 framing with a toggleable Safe Zone
-								guide in the preview. Ideal at 10–14 cuts/s for scroll-stopping
-								first seconds.
-							</p>
-							<button
-								type="button"
-								class="css-cta-btn"
-								data-cta="Apply 9:16"
-								data-preset-aspect="9:16"
-								data-preset-cuts="12"
-								aria-label="Apply 9:16 vertical preset"
-							/>
-						</article>
-						<article class="editorial-card">
-							<h3>Instagram Feed &amp; LinkedIn (4:5)</h3>
-							<p class="related-link-desc">
-								Portrait 4:5 editorial cards take maximum mobile feed height
-								without forcing fullscreen vertical crops—great at 6–8 cuts/s.
-							</p>
-							<button
-								type="button"
-								class="css-cta-btn"
-								data-cta="Apply 4:5"
-								data-preset-aspect="4:5"
-								data-preset-cuts="8"
-								aria-label="Apply 4:5 portrait feed preset"
-							/>
-						</article>
-						<article class="editorial-card">
-							<h3>YouTube Video Essays (16:9)</h3>
-							<p class="related-link-desc">
-								Widescreen 1920×1080 or 4K at 24 fps inspired by investigative
-								documentaries, with multi-column print layouts and subtle depth
-								blur.
-							</p>
-							<button
-								type="button"
-								class="css-cta-btn"
-								data-cta="Apply 16:9"
-								data-preset-aspect="16:9"
-								data-preset-cuts="6"
-								aria-label="Apply 16:9 widescreen preset"
-							/>
 						</article>
 					</div>
 				</div>
@@ -348,9 +287,9 @@ export function HomePage({
 								queues, require account signup, or gate HD downloads behind a
 								watermark or forced video ad. {BRAND_NAME} runs a local Canvas
 								2D and WebCodecs pipeline directly on your hardware. Every frame
-								of your text match cut is composed individually at 24, 30, or 60
-								fps with hardware-safe queue pacing so 2K and 4K clips stay
-								razor sharp with zero dropped frames.
+								of your text match cut is composed individually at 30 or 60 fps
+								with optical tilt-shift depth of field so 1080p and 4K clips
+								match your live preview 1:1.
 							</p>
 							<h3>Multilingual Print &amp; Custom Source Copy</h3>
 							<p>
@@ -358,10 +297,9 @@ export function HomePage({
 								On Auto mode, the generator detects English, Chinese, Japanese,
 								Korean, Spanish, French, German, Portuguese, Italian, and
 								Indonesian scripts and fills surrounding columns with matching
-								mastheads and journalism lines. Need exact lines from an
-								earnings release, court filing, or essay? Open More options and
-								paste your own sentences so every flashing page uses your source
-								text.
+								mastheads, bylines, and journalism lines. Need exact lines from
+								an earnings release or essay? Open Pro &amp; Editor Settings and
+								paste your own sentences.
 							</p>
 						</div>
 						<div class="prose-block">
@@ -369,24 +307,24 @@ export function HomePage({
 							<ul>
 								<li>
 									<strong>Lead in second one:</strong> Open your Reel or essay
-									with a 1.5–2.5 second highlight sequence to establish visual
-									authority before your narration even finishes its first line.
+									with a 1.5–3.0 second highlight sequence to establish visual
+									authority before your narration finishes its first line.
 								</li>
 								<li>
-									<strong>Use Tap BPM for musical cuts:</strong> Click Tap BPM
-									along with your track or apply <code>cuts/s = BPM ÷ 30</code>{" "}
-									for two cuts per beat.
+									<strong>Match rhythm to format:</strong> Choose Viral (12
+									cuts/s) for TikTok and Shorts hooks, or Slow (6 cuts/s) for
+									widescreen YouTube documentary essays.
 								</li>
 								<li>
-									<strong>Blend over footage cleanly:</strong> Pick White
-									Multiply or Green Screen mode to float your kinetic anchor
-									directly over B-roll in CapCut, Premiere Pro, or DaVinci
-									Resolve.
+									<strong>Blend over footage cleanly:</strong> Open Pro &amp;
+									Editor Settings and switch Export backdrop to Green Screen or
+									Pure White (Multiply) to composite directly over B-roll in
+									CapCut, Premiere Pro, or DaVinci Resolve.
 								</li>
 								<li>
-									<strong>Share repeatable recipes:</strong> Click Copy Link to
-									save or send a shareable URL containing your exact phrase,
-									marker style, cut speed, and paper palette.
+									<strong>Grab a matching cover image:</strong> Right after
+									exporting, click Save Cover PNG to download a full-resolution
+									editorial still for your video thumbnail.
 								</li>
 							</ul>
 						</div>
@@ -396,7 +334,7 @@ export function HomePage({
 						<table class="spec-table">
 							<thead>
 								<tr>
-									<th>Format &amp; Mode</th>
+									<th>Export Mode</th>
 									<th>Recommended Use</th>
 									<th>Editor Compatibility</th>
 								</tr>
@@ -404,11 +342,11 @@ export function HomePage({
 							<tbody>
 								<tr>
 									<td>
-										<strong>MP4 (H.264 + AAC)</strong>
+										<strong>MP4 (1080p / 4K · H.264 + AAC)</strong>
 									</td>
 									<td>
-										Default choice for social hooks, YouTube essays, and client
-										edits with baked-in cut sound effects
+										Default choice for TikTok hooks, YouTube essays, and client
+										edits with synchronized cut sound effects
 									</td>
 									<td>
 										TikTok, Reels, Shorts, CapCut, Premiere Pro, DaVinci
@@ -417,25 +355,28 @@ export function HomePage({
 								</tr>
 								<tr>
 									<td>
-										<strong>WebM (VP9 / VP8)</strong>
+										<strong>Green Screen (#00FF00)</strong>
 									</td>
 									<td>
-										Lightweight web embeds and automatic fallback on browsers
-										without hardware H.264 WebCodecs
+										One-click chroma keying to float highlighted newspaper
+										callouts over talking-head footage
 									</td>
-									<td>Chrome, Firefox, Edge, OBS Studio, FFmpeg</td>
+									<td>
+										Chroma Key in CapCut, Premiere Pro, After Effects, and
+										DaVinci Resolve
+									</td>
 								</tr>
 								<tr>
 									<td>
-										<strong>Green Screen &amp; White Multiply</strong>
+										<strong>Pure White (Multiply)</strong>
 									</td>
 									<td>
-										Compositing editorial text match cut callouts directly over
-										talking-head video or documentary B-roll
+										Clean ink-on-footage compositing with zero green spill using
+										Multiply blend mode
 									</td>
 									<td>
-										Chroma Key or Multiply blend mode in CapCut, Premiere, After
-										Effects, and Resolve
+										Multiply Blend Mode in CapCut, Premiere, Final Cut, and
+										Resolve
 									</td>
 								</tr>
 							</tbody>

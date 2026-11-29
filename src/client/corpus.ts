@@ -163,14 +163,66 @@ export const MASTHEADS_BY_LANG: Record<Exclude<LangCode, "auto">, string[]> = {
 	ko: ["조간 아카이브 특집", "메트로 저널", "현대 기록 신문", "위클리 리뷰"],
 };
 
+export const BYLINES_BY_LANG: Record<Exclude<LangCode, "auto">, string[]> = {
+	en: [
+		"By Editorial Desk · Special Report",
+		"By Staff Correspondent · Archive Edition",
+		"By Metro Bureau · Investigative Desk",
+		"By Senior Columnist · Weekend Review",
+	],
+	es: [
+		"Por Redacción Central · Informe Especial",
+		"Por Corresponsal · Edición de Archivo",
+	],
+	pt: [
+		"Por Redação Central · Reportagem Especial",
+		"Por Correspondente · Edição de Arquivo",
+	],
+	fr: [
+		"Par la Rédaction · Dossier Spécial",
+		"Par Correspondant · Édition d'Archive",
+	],
+	de: [
+		"Von der Redaktion · Sonderbericht",
+		"Von Korrespondenten · Archivausgabe",
+	],
+	it: [
+		"Dalla Redazione · Rapporto Speciale",
+		"Dal Corrispondente · Edizione d'Archivio",
+	],
+	id: [
+		"Oleh Redaksi Utama · Laporan Khusus",
+		"Oleh Koresponden · Edisi Arsip",
+	],
+	zh: [
+		"本报深度编辑部 · 专题报道",
+		"特约观察员 · 档案特刊",
+	],
+	ja: [
+		"編集部特集班 · 特別リポート",
+		"特約記者 · アーカイブ版",
+	],
+	ko: [
+		"편집부 특별취재팀 · 심층 리포트",
+		"특파원 보도 · 아카이브 에디션",
+	],
+};
+
 export function detectLanguage(text: string): Exclude<LangCode, "auto"> {
 	if (/[\uAC00-\uD7AF]/.test(text)) return "ko";
 	if (/[\u3040-\u309F\u30A0-\u30FF]/.test(text)) return "ja";
 	if (/[\u4E00-\u9FFF]/.test(text)) return "zh";
-	if (/[ñ¿¡áéíóú]/i.test(text)) return "es";
-	if (/[ãõç]/i.test(text)) return "pt";
+	if (/[ñ¿¡]/i.test(text)) return "es";
+	if (/[ãõ]/i.test(text)) return "pt";
 	if (/[äöüß]/i.test(text)) return "de";
-	if (/[àèêëîïôùûœ]/i.test(text)) return "fr";
+	if (/[êëîïôûœ]/i.test(text) || /\b(le|la|les|des|une|dans|avec|pour|est|sont)\b/i.test(text)) {
+		return "fr";
+	}
+	if (/[ç]/i.test(text)) return "pt";
+	if (/[ìò]/i.test(text) || /\b(gli|della|degli|nella|che|sono|perché|anche)\b/i.test(text)) {
+		return "it";
+	}
+	if (/[áéíóú]/i.test(text)) return "es";
 	return "en";
 }
 

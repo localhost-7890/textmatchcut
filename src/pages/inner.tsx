@@ -65,40 +65,40 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		introParagraphs: [
 			"A classic documentary match cut edit follows a very different rhythm than a frantic social hook. Instead of flashing twenty illegible frames per second, investigative video essays and YouTube explainers run between 4 and 8 cuts per second so viewers register shifting print columns, dates, and serif headlines while keeping their eyes effortlessly anchored on one highlighted concept.",
 			"In film editing theory, a match cut links two shots through shared geometry or composition. Applied to typography, locking one word to the exact optical center pixel across every frame creates an immediate sense of research depth—turning plain narration into tactile archival evidence without spending an hour masking paper scans in After Effects.",
-			"This studio opens pre-configured for widescreen 16:9 timelines on warm vintage paper with mechanical camera shutter clicks. Pair it with our Tap BPM button to match cuts directly to your background score, or switch to Multi-Beat Hook mode to step through a three-part chapter thesis in one seamless MP4.",
+			"This studio opens pre-configured for widescreen 16:9 timelines on warm vintage paper with mechanical camera shutter clicks. Dial in Slow (6 cuts/s) to match measured narration, or click Multi-line script to step through a three-part chapter thesis in one seamless MP4.",
 		],
 		h2Steps: "Step-by-Step Match Cut Edit Workflow for Premiere & Resolve",
 		steps: [
 			{
-				title: "Lock your timeline frame rate first",
-				body: "Select 24 fps if your documentary sequence runs at 23.976/24 fps, or 30 fps for standard YouTube explainers. Matching source and export frame rates guarantees zero frame doubling when you drop the MP4 onto your timeline.",
+				title: "Pick 1080p HD or 4K Ultra resolution",
+				body: "Keep 1080p at 30 fps for fast turnaround on standard YouTube explainers, or open Pro & Editor Settings to switch to 4K Ultra or 60 fps when you plan to punch in or add handheld keyframes in Premiere or Resolve.",
 			},
 			{
-				title: "Dial in readable BPM cadence",
-				body: "For narration-led sections, 4 cuts/s locks cleanly to a 120 BPM score (two paper swaps per beat). Use 6 to 8 cuts/s when building tension toward a chapter reveal or plot turn.",
+				title: "Dial in readable documentary cadence",
+				body: "For narration-led sections, Slow (6 cuts/s) keeps changing headlines and bylines readable without distracting from your voiceover. Step up to 8–12 cuts/s when building tension toward a chapter reveal.",
 			},
 			{
 				title: "Feed real script excerpts into Custom Background",
-				body: "Open More options and paste two or three sentences from your actual research notes, earnings transcript, or historical quote. Every flashing page behind your focal word will display authentic copy tied directly to your story.",
+				body: "Open Pro & Editor Settings and paste two or three sentences from your actual research notes, earnings transcript, or historical quote. Every flashing page behind your focal word will display authentic copy tied directly to your story.",
 			},
 		],
 		h2Settings: "Recommended Match Cut Edit Settings by Video Format",
 		tableRows: [
-			["YouTube Video Essay", "16:9 · 1080p or 4K · 24 fps", "4–6 cuts/s · Vintage Paper · Camera Shutter"],
+			["YouTube Video Essay", "16:9 · 1080p or 4K · 30 fps", "4–6 cuts/s · Vintage Paper · Camera Shutter"],
 			["Investigative Podcast Clip", "16:9 or 1:1 · 1080p · 30 fps", "6–8 cuts/s · Red Circle · Film Advance"],
-			["Chapter Title Card", "16:9 · 2K · 24 fps · 2.5s", "4 cuts/s · Redacted Invert Bar · Typewriter"],
+			["Chapter Title Card", "16:9 · 4K · 30 fps · 2.5s", "6 cuts/s · Redacted Bar · Typewriter"],
 			["Overlay on Archival B-Roll", "16:9 · 1080p · White Multiply", "6 cuts/s · Yellow Highlighter · Blend: Multiply"],
 		],
 		deepTips: [
 			"Keep zoom push-in gentle (1.20× to 1.35×) on 16:9 screens so multi-column newspaper margins stay visible around the focal line.",
-			"Export at 2K or 4K when you plan to add subtle handheld camera shake or punch-in keyframes inside DaVinci Resolve or Premiere Pro.",
+			"Export at 4K when you plan to add subtle handheld camera shake or punch-in keyframes inside DaVinci Resolve or Premiere Pro.",
 			"Use camera shutter or 16mm film advance audio on cut points, then duck the track by -8 dB under your voiceover for clean broadcast clarity.",
 			"Need a matching vertical trailer for Shorts or Reels? Export your 16:9 clip, then tap Flip 16:9 / 9:16 in the post-export bar to render the vertical version in five seconds.",
 		],
 		faq: [
 			{
 				q: "What frame rate works best for a YouTube match cut edit?",
-				a: "Pick 24 fps for cinematic video essays shot at 23.976/24 fps, or 30 fps for standard desktop explainers. Deterministic frame-by-frame WebCodecs rendering keeps every cut locked strictly to frame boundaries.",
+				a: "Use 30 fps for standard desktop explainers and documentaries, or switch to 60 fps inside Pro & Editor Settings for ultra-fluid motion edits. Deterministic frame-by-frame WebCodecs rendering keeps every cut locked strictly to frame boundaries.",
 			},
 			{
 				q: "How many cuts per second keep background print readable?",
@@ -242,7 +242,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		preset: {
 			defaultPhrase: "Breaking archival report",
 			defaultHighlight: "archival",
-			defaultAspect: "4:5",
+			defaultAspect: "1:1",
 			defaultCuts: 8,
 			defaultDuration: 3.0,
 			defaultTheme: "newsprint",
@@ -259,7 +259,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		introParagraphs: [
 			"A convincing newspaper highlight effect relies on three subtle print details that generic text templates miss: realistic newsprint grain, asymmetrical serif-and-column typography, and multiply-blended marker ink that lets paper texture breathe through the color stroke.",
 			"When a bright yellow highlighter or hand-drawn red circle calls out a single keyword inside dense printed columns, viewers instinctively associate the frame with investigative journalism, historical archives, and verified reporting—dramatically elevating perceived credibility on finance, history, and explainer channels.",
-			"This preset opens in 4:5 portrait framing on warm newsprint at 8 cuts per second with crisp paper shuffle audio. Paste your own sentences into Custom background text to print real excerpts around your headline, or switch Marker style to Hand-Drawn Circle or Redacted Invert Bar for true-crime and declassified-file aesthetics.",
+			"This preset opens in 1:1 square editorial framing on warm newsprint at 8 cuts per second with crisp paper shuffle audio. Paste your own sentences into Custom background text inside Pro & Editor Settings to print real excerpts around your headline, or switch to Red Circle or Redacted Bar for true-crime and declassified-file aesthetics.",
 		],
 		h2Steps: "Customize Every Detail of Your Newspaper Highlight Effect",
 		steps: [
@@ -269,7 +269,7 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 			},
 			{
 				title: "Switch between Highlighter, Red Circle, and Redacted Bar",
-				body: "Open More options → Marker style to swap classic yellow highlighter for a hand-drawn red pen loop, double editorial underline, or declassified black redacted bar.",
+				body: "Pick an Editorial Style right in the main panel or open Pro & Editor Settings → Marker style to swap classic yellow highlighter for a hand-drawn red pen loop, double editorial underline, or declassified black redacted bar.",
 			},
 			{
 				title: "Match surrounding print to your language",
@@ -278,14 +278,14 @@ const INNER_PAGES: Record<string, InnerPageSpec> = {
 		],
 		h2Settings: "Newspaper Highlight Effect Presets by Content Niche",
 		tableRows: [
-			["Finance & Macro News", "Newsprint · Yellow Highlighter", "4:5 or 16:9 · 8 cuts/s · Paper Shuffle"],
+			["Finance & Macro News", "Newsprint · Yellow Highlighter", "1:1 or 16:9 · 8 cuts/s · Paper Shuffle"],
 			["True Crime & Mystery", "Aged Archive · Hand-Drawn Red Circle", "9:16 · 6–8 cuts/s · Camera Shutter"],
-			["Declassified / Policy", "Clean Book · Redacted Invert Bar", "16:9 · 4–6 cuts/s · Typewriter Key"],
-			["Book & Essay Quotes", "Clean Book · Sky Blue / Underline", "4:5 · 4 cuts/s · No Sound or Paper Shuffle"],
+			["Declassified / Policy", "Clean Book · Redacted Bar", "16:9 · 4–6 cuts/s · Typewriter Key"],
+			["Book & Essay Quotes", "Clean Book · Sky Blue / Underline", "1:1 · 6 cuts/s · No Sound or Paper Shuffle"],
 		],
 		deepTips: [
 			"Lower background blur to 0.3×–0.5× when you want surrounding custom headlines and newspaper dates to stay semi-legible for eagle-eyed viewers.",
-			"Use 4:5 portrait framing for Instagram Feed, X/Twitter, and LinkedIn posts where full vertical 9:16 gets cropped in preview cards.",
+			"Use 1:1 square framing for Instagram Feed, X/Twitter, and LinkedIn posts where full vertical 9:16 gets cropped in preview cards.",
 			"Pair a slower 4–6 cuts/s newspaper highlight effect with subtle zoom push-in (1.25×) to emulate an optical rostrum camera moving across a physical broadsheet.",
 			"Need rapid viral pacing instead? Jump back to our main Text Match Cut studio or switch to Match Cut Transition for 1.5-second vertical cuts.",
 		],
@@ -598,7 +598,8 @@ export function LegalPage({
 						<p>
 							Rather than forcing accounts or blocking exports with ad
 							countdowns, we focus on features editors actually ask for:
-							multi-beat hook sequences, Tap BPM rhythm sync, multilingual print
+							multi-line hook sequences, optical tilt-shift depth of field,
+							multilingual print
 							support across ten languages, TikTok Safe Zone guides, and green
 							screen or pure white Multiply overlays ready for CapCut, Premiere
 							Pro, and DaVinci Resolve.

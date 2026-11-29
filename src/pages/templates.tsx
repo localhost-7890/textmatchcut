@@ -21,10 +21,10 @@ const TEMPLATES: TemplateCard[] = [
 	{
 		name: "True Crime Red Circle",
 		category: "Mystery & History",
-		desc: "Aged archival paper with hand-drawn red pen loop and subtle RGB chromatic split built for investigative storytelling.",
+		desc: "Aged archival paper with an organic hand-drawn red pen loop built for investigative storytelling and mysteries.",
 		img: "/img/example-crime.jpg",
 		specs: "9:16 · 8 cuts/s · Vintage · Red Circle",
-		href: "/?p=Inside+the+Secret+archive.&h=Secret&ar=9:16&cps=8&theme=vintage&mk=circle&col=%23FF6B5B&rgb=1",
+		href: "/?p=Inside+the+Secret+archive.&h=Secret&ar=9:16&cps=8&theme=vintage&mk=circle&col=%23FF6B5B",
 	},
 	{
 		name: "Clean AI & Tech Essay",
@@ -43,12 +43,12 @@ const TEMPLATES: TemplateCard[] = [
 		href: "/?p=Classified+briefing+leaked&h=Classified&ar=16:9&cps=6&theme=book&mk=redacted&col=%23141311",
 	},
 	{
-		name: "Dark Thriller RGB Hook",
+		name: "Dark Thriller Hook",
 		category: "Horror & Cinema",
-		desc: "Charcoal dark paper with automatic warm-white inverted callout and RGB split for late-night storytelling channels.",
+		desc: "Charcoal dark paper with high-contrast warm-white inverted callout for late-night storytelling and thriller channels.",
 		img: "/img/showcase-matchcut.jpg",
-		specs: "9:16 · 14 cuts/s · Dark Ink · RGB",
-		href: "/?p=Nobody+saw+it+coming&h=Nobody&ar=9:16&cps=14&theme=dark&mk=highlighter&col=%23141311&rgb=1",
+		specs: "9:16 · 14 cuts/s · Dark Ink · Inverted",
+		href: "/?p=Nobody+saw+it+coming&h=Nobody&ar=9:16&cps=14&theme=dark&mk=highlighter&col=%23141311",
 	},
 	{
 		name: "CapCut 1.5s Scene Bridge",
@@ -59,12 +59,12 @@ const TEMPLATES: TemplateCard[] = [
 		href: "/match-cut-transition?p=Chapter+Two&h=Two&ar=9:16&cps=16&dur=1.5&theme=newsprint&col=%23FFE548",
 	},
 	{
-		name: "Instagram 4:5 Portrait Quote",
+		name: "Square 1:1 Editorial Quote",
 		category: "Feed & LinkedIn",
-		desc: "Editorial 4:5 portrait framing with readable 6 cuts/s cadence and double-underline ink tailored for mobile carousels.",
+		desc: "Editorial 1:1 square framing with readable 6 cuts/s cadence and double-underline ink tailored for social feeds and carousels.",
 		img: "/img/example-ai.jpg",
-		specs: "4:5 · 6 cuts/s · Book · Underline",
-		href: "/newspaper-highlight-effect?p=Clarity+beats+noise&h=Clarity&ar=4:5&cps=6&theme=book&mk=underline&col=%23FFE548",
+		specs: "1:1 · 6 cuts/s · Book · Underline",
+		href: "/newspaper-highlight-effect?p=Clarity+beats+noise&h=Clarity&ar=1:1&cps=6&theme=book&mk=underline&col=%23FFE548",
 	},
 	{
 		name: "Green Screen B-Roll Overlay",
