@@ -1,7 +1,58 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v8";
+export const ASSET_VER = "20261129v9";
 export const BRAND_NAME = "TextMatchLab";
+
+function BrandMark() {
+	return (
+		<svg
+			class="brand-mark-svg"
+			viewBox="0 0 64 64"
+			width="32"
+			height="32"
+			aria-hidden="true"
+		>
+			<rect
+				x="13"
+				y="10"
+				width="44"
+				height="48"
+				rx="9"
+				fill="#141311"
+				transform="rotate(5 35 34)"
+			/>
+			<rect
+				x="7"
+				y="6"
+				width="45"
+				height="48"
+				rx="9"
+				fill="#FAF6EC"
+				stroke="#141311"
+				stroke-width="3.4"
+			/>
+			<rect x="14" y="13" width="22" height="3.2" rx="1.6" fill="#C4B9A3" />
+			<circle cx="43.5" cy="14.6" r="2.6" fill="#EF4444" />
+			<rect x="14" y="44.5" width="31" height="3.2" rx="1.6" fill="#C4B9A3" />
+			<g transform="rotate(-4 30 30)">
+				<rect
+					x="2.5"
+					y="19.5"
+					width="55"
+					height="21"
+					rx="5.5"
+					fill="#FFE135"
+					stroke="#141311"
+					stroke-width="3.2"
+				/>
+				<path
+					d="M18 23.2 H42 V28.2 H39.2 C38.7 26.2 37.6 25.8 35.4 25.8 H32.8 V34.8 C32.8 35.8 33.4 36.1 35.2 36.2 V38 H24.8 V36.2 C26.6 36.1 27.2 35.8 27.2 34.8 V25.8 H24.6 C22.4 25.8 21.3 26.2 20.8 28.2 H18 Z"
+					fill="#141311"
+				/>
+			</g>
+		</svg>
+	);
+}
 
 export interface PageMeta {
 	title: string;
@@ -50,9 +101,9 @@ export function PageLayout({
 				<meta name="description" content={meta.description} />
 				<meta name="robots" content={robotsContent} />
 				<link rel="canonical" href={canonical} />
-				<link rel="icon" href="/favicon.ico" sizes="32x32" />
-				<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+				<link rel="icon" href={`/favicon.ico?v=${ASSET_VER}`} sizes="32x32" />
+				<link rel="icon" type="image/svg+xml" href={`/favicon.svg?v=${ASSET_VER}`} />
+				<link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${ASSET_VER}`} />
 
 				<meta property="og:type" content="website" />
 				<meta property="og:site_name" content={BRAND_NAME} />
@@ -96,9 +147,7 @@ export function PageLayout({
 				<header class="site-header">
 					<div class="container header-inner">
 						<a href="/" class="brand" aria-label={`${BRAND_NAME} Home`}>
-							<span class="brand-mark" aria-hidden="true">
-								TM
-							</span>
+							<BrandMark />
 							<span>{BRAND_NAME}</span>
 						</a>
 						<nav class="site-nav" aria-label="Primary navigation">
@@ -120,9 +169,7 @@ export function PageLayout({
 						<div class="footer-grid">
 							<div class="footer-col">
 								<a href="/" class="brand">
-									<span class="brand-mark" aria-hidden="true">
-										TM
-									</span>
+									<BrandMark />
 									<span>{BRAND_NAME}</span>
 								</a>
 								<p>

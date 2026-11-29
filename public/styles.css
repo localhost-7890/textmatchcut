@@ -92,18 +92,16 @@ img {
 	white-space: nowrap;
 }
 
-.brand-mark {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	border-radius: 7px;
-	background: var(--ink);
-	color: var(--highlight);
-	font-family: var(--font-serif);
-	font-size: 0.84rem;
-	font-weight: 700;
+.brand-mark-svg {
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+	display: block;
+	transition: transform 0.16s ease;
+}
+
+.brand:hover .brand-mark-svg {
+	transform: rotate(-3deg) scale(1.05);
 }
 
 .site-nav {
