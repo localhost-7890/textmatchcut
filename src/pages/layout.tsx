@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v7";
+export const ASSET_VER = "20261129v8";
 export const BRAND_NAME = "TextMatchLab";
 
 export interface PageMeta {
