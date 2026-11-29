@@ -133,11 +133,10 @@ export function HomePage({ origin }: { origin: string }) {
 			<section id="examples" class="content-section">
 				<div class="container">
 					<p class="section-kicker">Instant Examples</p>
-					<h2>Load Ready-Made Text Match Cut Prompts</h2>
+					<h2>Load Ready-Made Editorial Prompts</h2>
 					<p class="section-lead">
 						Click any editorial example below to load its focal word, paper
-						palette, and highlighter tone directly into the live text match cut
-						studio above.
+						palette, and highlighter tone directly into the live studio above.
 					</p>
 					<div class="card-grid-3">
 						<article class="editorial-card">
@@ -250,7 +249,7 @@ export function HomePage({ origin }: { origin: string }) {
 			<section class="content-section">
 				<div class="container">
 					<p class="section-kicker">Built for Short-Form &amp; Long-Form</p>
-					<h2>Export Presets for Every Text Match Cut Platform</h2>
+					<h2>Export Presets for Every Platform</h2>
 					<p class="section-lead">
 						Match your export geometry to the feed before you drop the clip into
 						CapCut, Premiere Pro, or DaVinci Resolve so your highlighted word
@@ -321,9 +320,9 @@ export function HomePage({ origin }: { origin: string }) {
 								farm, force account registration, or lock HD downloads behind a
 								watermark or countdown ad. MatchCutLab runs a deterministic
 								Canvas 2D and WebCodecs pipeline directly on your hardware. Each
-								frame of your text match cut is composed individually at 24, 30,
-								or 60 fps so 2K and 4K exports stay razor sharp with zero
-								dropped frames.
+								frame of your highlight animation is composed individually at
+								24, 30, or 60 fps so 2K and 4K exports stay razor sharp with
+								zero dropped frames.
 							</p>
 							<h3>Multilingual Newspaper &amp; Custom Script Support</h3>
 							<p>
@@ -338,12 +337,12 @@ export function HomePage({ origin }: { origin: string }) {
 							</p>
 						</div>
 						<div class="prose-block">
-							<h3>Practical Text Match Cut Pacing Tips</h3>
+							<h3>Practical Pacing &amp; Retention Tips</h3>
 							<ul>
 								<li>
 									<strong>Lead in second one:</strong> Drop a 1.5–2.5 second
-									text match cut at the opening beat of a video essay or Reel to
-									signal editorial authority immediately.
+									clip at the opening beat of a video essay or Reel to signal
+									editorial authority immediately.
 								</li>
 								<li>
 									<strong>Sync cuts to music BPM:</strong> Use the formula{" "}
@@ -382,8 +381,8 @@ export function HomePage({ origin }: { origin: string }) {
 										<strong>MP4 (H.264)</strong>
 									</td>
 									<td>
-										Default choice for every text match cut clip, hook, and
-										client deliverable
+										Default choice for every highlight clip, hook, and client
+										deliverable
 									</td>
 									<td>
 										TikTok, Reels, Shorts, CapCut, Premiere Pro, DaVinci
@@ -424,7 +423,7 @@ export function HomePage({ origin }: { origin: string }) {
 			<section class="content-section">
 				<div class="container">
 					<p class="section-kicker">Focused Workflows</p>
-					<h2>Explore Dedicated Text Match Cut Workflows</h2>
+					<h2>Explore Dedicated Editing Workflows</h2>
 					<p class="section-lead">
 						Need a tuned starting setup for a specific editing workflow? Open
 						one of our focused studio pages below.

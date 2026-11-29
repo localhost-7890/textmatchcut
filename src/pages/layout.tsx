@@ -118,7 +118,7 @@ export function PageLayout({
 								</p>
 							</div>
 							<div class="footer-col">
-								<h4>Tools</h4>
+								<p class="footer-heading">Tools</p>
 								<ul class="footer-links">
 									<li>
 										<a href="/">Text Match Cut Online</a>
@@ -139,7 +139,7 @@ export function PageLayout({
 								</ul>
 							</div>
 							<div class="footer-col">
-								<h4>Info</h4>
+								<p class="footer-heading">Info</p>
 								<ul class="footer-links">
 									<li>
 										<a href="/about">About MatchCutLab</a>
