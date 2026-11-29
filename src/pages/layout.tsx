@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v11";
+export const ASSET_VER = "20261129v12";
 export const BRAND_NAME = "TextMatchLab";
 
 function BrandMark() {
@@ -157,7 +157,10 @@ export function PageLayout({
 						</a>
 						<nav class="site-nav" aria-label="Primary navigation">
 							<a href={examplesHref}>Examples</a>
-							<a href="/about" class={meta.activeNav === "about" ? "active" : ""}>
+							<a
+								href="/about"
+								class={`nav-about${meta.activeNav === "about" ? " active" : ""}`}
+							>
 								About
 							</a>
 							<a href={faqHref} class="nav-pill">
