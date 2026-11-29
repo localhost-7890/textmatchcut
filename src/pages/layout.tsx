@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v6";
+export const ASSET_VER = "20261129v7";
 export const BRAND_NAME = "TextMatchLab";
 
 export interface PageMeta {
@@ -73,6 +73,16 @@ export function PageLayout({
 				<meta name="twitter:description" content={meta.description} />
 				<meta name="twitter:image" content={ogImage} />
 
+				<link rel="preconnect" href="https://fonts.googleapis.com" />
+				<link
+					rel="preconnect"
+					href="https://fonts.gstatic.com"
+					crossorigin="anonymous"
+				/>
+				<link
+					rel="stylesheet"
+					href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,800&display=swap"
+				/>
 				<link rel="stylesheet" href={`/styles.css?v=${ASSET_VER}`} />
 				{allSchemas.map((schema, i) => (
 					<script
