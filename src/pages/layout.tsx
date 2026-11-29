@@ -1,6 +1,6 @@
 import type { Child } from "hono/jsx";
 
-export const ASSET_VER = "20261129v9";
+export const ASSET_VER = "20261129v10";
 export const BRAND_NAME = "TextMatchLab";
 
 function BrandMark() {
@@ -134,6 +134,11 @@ export function PageLayout({
 					rel="stylesheet"
 					href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,800&display=swap"
 				/>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `(function(){try{var s=localStorage.getItem("tml_theme");var d=s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.style.colorScheme=d?"dark":"light";}catch(e){}})();`,
+					}}
+				/>
 				<link rel="stylesheet" href={`/styles.css?v=${ASSET_VER}`} />
 				{allSchemas.map((schema, i) => (
 					<script
@@ -158,6 +163,43 @@ export function PageLayout({
 							<a href={faqHref} class="nav-pill">
 								FAQ
 							</a>
+							<button
+								type="button"
+								id="btn-theme-toggle"
+								class="theme-toggle-btn"
+								aria-label="Toggle dark mode"
+								title="Toggle light / dark theme"
+							>
+								<svg
+									class="theme-icon-moon"
+									viewBox="0 0 24 24"
+									width="16"
+									height="16"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+								</svg>
+								<svg
+									class="theme-icon-sun"
+									viewBox="0 0 24 24"
+									width="16"
+									height="16"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<circle cx="12" cy="12" r="4" />
+									<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+								</svg>
+							</button>
 						</nav>
 					</div>
 				</header>
@@ -227,6 +269,11 @@ export function PageLayout({
 					</div>
 				</footer>
 
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `(function(){var btn=document.getElementById("btn-theme-toggle");if(!btn)return;btn.addEventListener("click",function(){var r=document.documentElement;var next=r.dataset.theme==="dark"?"light":"dark";r.classList.add("theme-switching");r.dataset.theme=next;r.style.colorScheme=next;try{localStorage.setItem("tml_theme",next);}catch(e){}void r.offsetWidth;r.classList.remove("theme-switching");});})();`,
+					}}
+				/>
 				{meta.includeAppJs !== false && (
 					<script src={`/app.js?v=${ASSET_VER}`} defer></script>
 				)}
