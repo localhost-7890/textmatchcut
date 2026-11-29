@@ -464,11 +464,11 @@ function getBlurredBgCanvas(
 	const minDim = Math.min(width, height);
 	const bodyFontSpec = `400 ${Math.round(fontSize * 0.86)}px ${layout.font}`;
 
-	// Reserve clean top header band so masthead & dateline ALWAYS render cleanly above row 1
-	const mastRuleY = -height * 0.395;
+	// Reserve clean top header band accounting for default zoom (~1.35x) so masthead ALWAYS stays inside visible top 10-18%
+	const mastRuleY = -height * 0.31;
 	const maxAboveRows = Math.min(
-		8,
-		Math.max(1, Math.floor((Math.abs(mastRuleY) - lineHeight * 1.08) / lineHeight)),
+		6,
+		Math.max(1, Math.floor((Math.abs(mastRuleY) - lineHeight * 1.15) / lineHeight)),
 	);
 	const maxBelowRows = Math.min(
 		9,
