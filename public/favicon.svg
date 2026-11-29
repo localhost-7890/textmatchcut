@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#141311"/>
+  <rect x="10" y="34" width="44" height="14" rx="3" fill="#FFE548" transform="rotate(-2 32 41)"/>
+  <text x="32" y="29" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#FAF8F4">TEXT</text>
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="15" fill="#141311">CUT</text>
+</svg>
